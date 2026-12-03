@@ -1,0 +1,166 @@
+{
+  "$comment": "Single source of truth for this setup. install.mjs installs everything listed here; scripts/snapshot.mjs compares it with the machine you run it on.",
+  "name": "claude-setup",
+  "repo": "werlen-nevio/claude-setup",
+  "settings": "config/settings.json",
+
+  "plugins": [
+    {
+      "id": "logictrail",
+      "marketplace": "werlen-nevio/LogicTrail",
+      "marketplaceName": "logictrail",
+      "category": "code",
+      "own": true,
+      "url": "https://github.com/werlen-nevio/LogicTrail",
+      "summary": "Ask your codebase how it works. /logictrail:explain traces the real execution path behind a question, step by step, with the file and line behind every step. /logictrail:update re-runs saved flows after the code changed."
+    },
+    {
+      "id": "unslop",
+      "marketplace": "heydamir/unslop",
+      "marketplaceName": "heydamir",
+      "category": "design",
+      "url": "https://github.com/heydamir/unslop",
+      "summary": "Turns vibecoded, AI-looking UI into a designed interface with its own character."
+    },
+    {
+      "id": "text-to-cad",
+      "marketplace": "earthtojake/text-to-cad",
+      "marketplaceName": "earthtojake",
+      "category": "cad",
+      "url": "https://github.com/earthtojake/text-to-cad",
+      "summary": "Generates 3D models as STEP, GLB, STL or 3MF, runs design-for-manufacturing checks, makes engineering drawings, FEA, PCBs and robot simulations. Ships 8 skills and a local CAD MCP server."
+    },
+    {
+      "id": "claude-bughunter",
+      "marketplace": "elementalsouls/Claude-BugHunter",
+      "marketplaceName": "elementalsouls",
+      "category": "security",
+      "url": "https://github.com/elementalsouls/Claude-BugHunter",
+      "summary": "85 bug-bounty and red-team skills, 16 slash commands (/recon, /hunt, /validate, /report …) and an optional HackerOne MCP. For authorized testing only."
+    }
+  ],
+
+  "skills": [
+    {
+      "source": "Leonxlnx/taste-skill",
+      "category": "design",
+      "skills": ["design-taste-frontend"],
+      "summary": "The anti-slop frontend skill: professional company sites with one system, real imagery and a browser-checked finish gate."
+    },
+    {
+      "source": "Leonxlnx/taste-skill-classics",
+      "category": "design",
+      "skills": ["design-taste-frontend-v1", "gpt-taste", "high-end-visual-design", "industrial-brutalist-ui", "minimalist-ui", "stitch-design-taste"],
+      "summary": "Opt-in style presets: GSAP-heavy editorial, high-end agency, industrial brutalist, warm minimalist and Google Stitch DESIGN.md."
+    },
+    {
+      "source": "Leonxlnx/imagegen-skills",
+      "category": "design",
+      "skills": ["brandkit", "image-to-code", "imagegen-frontend-mobile", "imagegen-frontend-web"],
+      "summary": "Generate a design image first, then build from it: brand boards, web and mobile comps, image-to-code."
+    },
+    {
+      "source": "anthropics/claude-plugins-official",
+      "category": "design",
+      "skills": ["frontend-design"],
+      "summary": "Anthropic's guidance for distinctive, intentional UI that does not read as a template."
+    },
+    {
+      "source": "GoogleChrome/modern-web-guidance",
+      "category": "design",
+      "skills": ["modern-web-guidance"],
+      "summary": "Searchable, current best practices for HTML, CSS and client-side JS from the Chrome team."
+    },
+    {
+      "source": "kaankiziltug/logo-design-skill",
+      "category": "design",
+      "skills": ["logo-design"],
+      "summary": "Logo design from brief to production SVGs, with test sheets, presentation boards and a 1,400+ logo reference library."
+    },
+    {
+      "source": "heygen-com/hyperframes",
+      "category": "video",
+      "skills": ["hyperframes", "hyperframes-cli", "hyperframes-registry", "media-use"],
+      "summary": "HTML-to-video with HyperFrames: launch films, explainers, captions, ~450 ready-made blocks, music, voiceover and SFX."
+    },
+    {
+      "source": "latent-spaces/brag",
+      "category": "video",
+      "skills": ["brag"],
+      "summary": "/brag turns the project you are in into a short, polished launch video."
+    },
+    {
+      "source": "numikel/cad-drawings",
+      "category": "cad",
+      "skills": ["cad-drawings"],
+      "summary": "Inspect, compare, measure, edit and plot DWG/DXF drawings without AutoCAD."
+    },
+    {
+      "source": "ayghri/i-have-adhd",
+      "category": "productivity",
+      "skills": ["i-have-adhd"],
+      "summary": "/i-have-adhd: next action first, numbered steps, no tangents, visible wins. Stays on until \"stop adhd mode\"."
+    }
+  ],
+
+  "tools": [
+    {
+      "id": "impeccable",
+      "type": "npx",
+      "package": "impeccable",
+      "args": ["install", "-y", "--providers=claude", "--scope=global"],
+      "cwd": "~",
+      "category": "design",
+      "detect": "skills/impeccable/SKILL.md",
+      "url": "https://github.com/pbakaus/impeccable",
+      "summary": "Design vocabulary for the agent: /impeccable shape, critique, audit, polish, animate, bolder … Installs the skill, 5 review subagents and a design-detector hook that checks UI edits as they happen.",
+      "brings": {
+        "agents": ["impeccable-asset-producer", "impeccable-documenter", "impeccable-finish-reviewer", "impeccable-manual-edit-applier", "impeccable-motion-reviewer"],
+        "hooks": ["SessionStart: prepare build session", "PostToolUse (Edit|Write): check UI changes", "Stop: design deep pass"]
+      }
+    },
+    {
+      "id": "app-store-compliance",
+      "type": "git-script",
+      "repo": "https://github.com/mjmirza/app-store-compliance",
+      "dir": "~/repositories/app-store-compliance",
+      "script": "scripts/install.sh",
+      "args": [],
+      "category": "shipping",
+      "detect": "skills/app-store-compliance/SKILL.md",
+      "url": "https://github.com/mjmirza/app-store-compliance",
+      "summary": "Pre-submission audit against the App Store Review Guidelines and Google Play policy: 128 rejection patterns, a /app-store-audit command and a guard hook that stops a store upload while a critical risk stands.",
+      "brings": {
+        "commands": ["/app-store-audit"],
+        "hooks": ["PreToolUse (Bash|PowerShell): block store submits with critical rejection risks"]
+      }
+    }
+  ],
+
+  "optional": {
+    "mcpServers": [
+      {
+        "name": "rigby2d",
+        "url": "https://github.com/jaisurya-dev-art/rigby2d",
+        "summary": "MCP server of the Rigby2D 2D skeletal animation editor: inspect, rig, animate and lip-sync .rigby projects from Claude.",
+        "howto": "docs/MCP.md#rigby2d"
+      }
+    ]
+  },
+
+  "retired": [
+    { "name": "hyperframes-animation", "replacedBy": "hyperframes", "note": "Folded into the hyperframes and media-use guides upstream." },
+    { "name": "hyperframes-audio", "replacedBy": "media-use", "note": "Folded into the hyperframes and media-use guides upstream." },
+    { "name": "hyperframes-core", "replacedBy": "hyperframes", "note": "Folded into the hyperframes and media-use guides upstream." },
+    { "name": "hyperframes-creative", "replacedBy": "hyperframes", "note": "Folded into the hyperframes and media-use guides upstream." },
+    { "name": "hyperframes-keyframes", "replacedBy": "hyperframes", "note": "Folded into the hyperframes and media-use guides upstream." },
+    { "name": "redesign-existing-projects", "replacedBy": "design-taste-frontend", "note": "Retired upstream; the redesign route now lives in design-taste-frontend." },
+    { "name": "full-output-enforcement", "replacedBy": null, "note": "Removed upstream from Leonxlnx/taste-skill." }
+  ],
+
+  "account": {
+    "$comment": "Not installed by this repo: these come with the claude.ai account you log in with.",
+    "connectors": ["Gmail", "Google Calendar", "Google Drive", "Notion", "Atlassian Rovo", "Asana", "Context7", "Expo", "Goodnotes", "Claude Docs"],
+    "skills": ["docx", "pdf", "pptx", "xlsx", "docs", "skill-creator", "deep-research", "mascot-master-designer", "google-workspace", "import-memory", "morning", "artifact-emulator", "built-in-browser", "chrome-browser", "computer-use"]
+  }
+}

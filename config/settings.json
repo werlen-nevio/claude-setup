@@ -1,0 +1,13 @@
+{
+  "model": "opus",
+  "effortLevel": "xhigh",
+  "modelSettings": {
+    "claude-opus-5": { "effortLevel": "xhigh" },
+    "claude-opus-5-5": { "effortLevel": "xhigh" },
+    "claude-fable-5-2": { "effortLevel": "xhigh" },
+    "claude-sonnet-5-5": { "effortLevel": "medium" }
+  },
+  "theme": "dark",
+  "autoUpdatesChannel": "latest",
+  "agentPushNotifEnabled": true
+}

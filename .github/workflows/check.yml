@@ -1,0 +1,51 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Manifest parses and every source looks like owner/repo
+        shell: bash
+        run: |
+          node -e '
+            const m = require("./setup.json");
+            const repo = /^[\w.-]+\/[\w.-]+$/;
+            const bad = [
+              ...m.plugins.filter(p => !repo.test(p.marketplace)).map(p => p.id),
+              ...m.skills.filter(s => !repo.test(s.source)).map(s => s.source),
+            ];
+            if (bad.length) { console.error("bad sources:", bad); process.exit(1); }
+            console.log(`${m.plugins.length} plugins, ${m.skills.reduce((n,s)=>n+s.skills.length,0)} skills, ${m.tools.length} tools`);
+          '
+
+      - name: Scripts parse
+        shell: bash
+        run: |
+          node --check install.mjs
+          node --check scripts/snapshot.mjs
+          bash -n install.sh
+
+      - name: Dry run on a clean config dir
+        shell: bash
+        env:
+          CLAUDE_CONFIG_DIR: ${{ runner.temp }}/claude
+        run: node install.mjs --dry-run --yes
+
+      - name: No personal data or secrets in the repo
+        shell: bash
+        run: |
+          if grep -rInE '(sk-ant-[a-zA-Z0-9_-]{10,}|@gmail\.com|ghp_[A-Za-z0-9]{20,}|C:\\\\Users\\\\[A-Za-z0-9]+\\\\(Desktop|Documents))' --exclude-dir=.git --exclude=check.yml .; then
+            echo "Found something that looks personal or secret"; exit 1
+          fi

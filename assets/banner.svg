@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-labelledby="title desc">
+  <title id="title">My Claude Code setup</title>
+  <desc id="desc">Every skill, plugin, hook and agent, installable on any machine with one command: 119 skills, 4 plugins, 5 agents, 4 hooks, 10 connectors.</desc>
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+    <radialGradient id="glow" cx="0.12" cy="0.05" r="0.75">
+      <stop offset="0" stop-color="#E8875B" stop-opacity="0.30"/>
+      <stop offset="0.55" stop-color="#E8875B" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#E8875B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.92" cy="1" r="0.6">
+      <stop offset="0" stop-color="#7AA2F7" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#7AA2F7" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="frame"><rect width="1280" height="420" rx="22"/></clipPath>
+    <style>
+      .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
+      .mono { white-space: pre; font-family: 'Cascadia Code', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="420" fill="#0C0C0E"/>
+    <rect width="1280" height="420" fill="url(#dots)"/>
+    <rect width="1280" height="420" fill="url(#glow)"/>
+    <rect width="1280" height="420" fill="url(#glow2)"/>
+  </g>
+  <rect x="0.5" y="0.5" width="1279" height="419" rx="21.5" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+
+  <!-- tag pills -->
+  <rect x="72" y="62" width="112" height="30" rx="15" fill="#E8875B" fill-opacity="0.12" stroke="#E8875B" stroke-opacity="0.45"/>
+  <text x="128" y="82" text-anchor="middle" class="mono" font-size="14" fill="#F2A27F">~/.claude</text>
+  <rect x="194" y="62" width="226" height="30" rx="15" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.12"/>
+  <text x="307" y="82" text-anchor="middle" class="mono" font-size="13" fill="#8B8A93">one command · any machine</text>
+
+  <!-- headline -->
+  <text x="70" y="168" class="sans" font-size="58" font-weight="700" fill="#F4F1EC" letter-spacing="-1.2">My Claude Code setup</text>
+  <text x="72" y="214" class="sans" font-size="21" fill="#A3A1AA">Every skill, plugin, hook and agent I work with,</text>
+  <text x="72" y="243" class="sans" font-size="21" fill="#A3A1AA">installable at home or anywhere with one command.</text>
+
+  <!-- stats -->
+  <g class="sans">
+    <text x="72" y="330" font-size="38" font-weight="700" fill="#F4F1EC">119</text>
+    <text x="73" y="356" font-size="12.5" font-weight="600" fill="#77757F" letter-spacing="1.6">SKILLS</text>
+
+    <line x1="164" y1="304" x2="164" y2="356" stroke="#ffffff" stroke-opacity="0.1"/>
+    <text x="186" y="330" font-size="38" font-weight="700" fill="#F4F1EC">4</text>
+    <text x="187" y="356" font-size="12.5" font-weight="600" fill="#77757F" letter-spacing="1.6">PLUGINS</text>
+
+    <line x1="282" y1="304" x2="282" y2="356" stroke="#ffffff" stroke-opacity="0.1"/>
+    <text x="304" y="330" font-size="38" font-weight="700" fill="#F4F1EC">5</text>
+    <text x="305" y="356" font-size="12.5" font-weight="600" fill="#77757F" letter-spacing="1.6">AGENTS</text>
+
+    <line x1="394" y1="304" x2="394" y2="356" stroke="#ffffff" stroke-opacity="0.1"/>
+    <text x="416" y="330" font-size="38" font-weight="700" fill="#F4F1EC">4</text>
+    <text x="417" y="356" font-size="12.5" font-weight="600" fill="#77757F" letter-spacing="1.6">HOOKS</text>
+
+    <line x1="500" y1="304" x2="500" y2="356" stroke="#ffffff" stroke-opacity="0.1"/>
+    <text x="522" y="330" font-size="38" font-weight="700" fill="#E8875B">10</text>
+    <text x="523" y="356" font-size="12.5" font-weight="600" fill="#77757F" letter-spacing="1.6">CONNECTORS</text>
+  </g>
+
+  <!-- terminal -->
+  <g transform="translate(772 52)">
+    <rect width="452" height="322" rx="14" fill="#141417" stroke="#2A2A30"/>
+    <path d="M0 14 a14 14 0 0 1 14 -14 h424 a14 14 0 0 1 14 14 v22 h-452 z" fill="#1B1B1F"/>
+    <line x1="0" y1="36" x2="452" y2="36" stroke="#2A2A30"/>
+    <circle cx="20" cy="18" r="5.5" fill="#3A3A42"/>
+    <circle cx="38" cy="18" r="5.5" fill="#3A3A42"/>
+    <circle cx="56" cy="18" r="5.5" fill="#3A3A42"/>
+    <text x="226" y="23" text-anchor="middle" class="mono" font-size="12" fill="#6B6A73">install.ps1</text>
+
+    <!-- columns are placed with x, so they line up whatever the renderer does with spaces -->
+    <g class="mono" font-size="13">
+      <text x="18" y="66" fill="#E8875B">❯</text><text x="36" y="66" fill="#F4F1EC">.\install.ps1</text>
+
+      <text x="36" y="92" fill="#E8875B" font-weight="700">claude-setup</text>
+      <text x="142" y="92" fill="#6B6A73">· werlen-nevio/claude-setup</text>
+
+      <text x="36" y="118" fill="#E8875B">plugins</text><text x="112" y="118" fill="#C9C6CF">logictrail, unslop, text-to-cad…</text>
+      <text x="36" y="139" fill="#E8875B">skills</text><text x="112" y="139" fill="#C9C6CF">21 skills from 10 repos</text>
+      <text x="36" y="160" fill="#E8875B">tools</text><text x="112" y="160" fill="#C9C6CF">impeccable, app-store-compliance</text>
+
+      <text x="36" y="186" fill="#C9C6CF">Install now?</text><text x="138" y="186" fill="#6B6A73">[Y/n]</text><text x="186" y="186" fill="#F4F1EC">y</text>
+
+      <text x="36" y="212" fill="#E8875B">+</text><text x="54" y="212" fill="#C9C6CF">logictrail</text><text x="244" y="212" fill="#8BD17C">installed</text>
+      <text x="36" y="233" fill="#E8875B">+</text><text x="54" y="233" fill="#C9C6CF">design-taste-frontend</text><text x="244" y="233" fill="#8BD17C">installed</text>
+      <text x="36" y="254" fill="#E8875B">+</text><text x="54" y="254" fill="#C9C6CF">hyperframes</text><text x="244" y="254" fill="#8BD17C">installed</text>
+      <text x="36" y="275" fill="#E8875B">+</text><text x="54" y="275" fill="#C9C6CF">impeccable</text><text x="244" y="275" fill="#8BD17C">installed</text>
+
+      <text x="36" y="302" fill="#F4F1EC" font-weight="700">Done.</text>
+      <text x="92" y="302" fill="#8BD17C">28 installed</text><text x="196" y="302" fill="#6B6A73">· 0 failed</text>
+    </g>
+  </g>
+</svg>

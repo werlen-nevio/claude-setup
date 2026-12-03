@@ -1,0 +1,222 @@
+<p align="center">
+  <img src="assets/banner.svg" alt="My Claude Code setup: 119 skills, 4 plugins, 5 agents, 4 hooks and 10 connectors, installable with one command" width="100%">
+</p>
+
+<p align="center">
+  <a href="#install"><img alt="Install: one command" src="https://img.shields.io/badge/install-one_command-E8875B?style=flat-square"></a>
+  <img alt="Windows, macOS, Linux" src="https://img.shields.io/badge/Windows_·_macOS_·_Linux-141417?style=flat-square">
+  <img alt="Node 18+" src="https://img.shields.io/badge/node-18%2B-141417?style=flat-square&logo=node.js&logoColor=8BD17C">
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-141417?style=flat-square"></a>
+</p>
+
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#whats-inside">What's inside</a> ·
+  <a href="#how-it-fits-together">How it fits together</a> ·
+  <a href="#hooks">Hooks</a> ·
+  <a href="#keeping-it-current">Keeping it current</a> ·
+  <a href="docs/CATALOG.md">Full catalog</a>
+</p>
+
+This is the Claude Code setup I work with every day: the skills, plugins, subagents, hooks and settings, written down in one manifest ([`setup.json`](setup.json)) with an installer that rebuilds it on any machine.
+
+Nothing third-party is copied into this repo. The installer pulls every plugin and skill **fresh from its original GitHub repo**, so you always get the current version and the authors keep the credit.
+
+## Install
+
+**Windows** (PowerShell)
+
+```powershell
+irm https://raw.githubusercontent.com/werlen-nevio/claude-setup/main/install.ps1 | iex
+```
+
+**macOS / Linux** (or Git Bash on Windows)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/werlen-nevio/claude-setup/main/install.sh | bash
+```
+
+Both clone the repo to `~/claude-setup`, show the plan and ask before changing anything. Prefer to look first? Clone it yourself:
+
+```bash
+git clone https://github.com/werlen-nevio/claude-setup.git
+cd claude-setup
+node install.mjs --dry-run   # print every command, change nothing
+node install.mjs             # install
+```
+
+**You need:** [Claude Code](https://claude.com/claude-code), [Node.js 18+](https://nodejs.org) and git ([Git for Windows](https://git-scm.com) on Windows, which also brings the bash the App Store guard needs). Then restart Claude Code.
+
+<details>
+<summary><b>Installer options</b></summary>
+
+| Option | What it does |
+|---|---|
+| `--check` | Shows what is installed and what is missing. Changes nothing. |
+| `--dry-run` | Prints every command it would run. Changes nothing. |
+| `--yes`, `-y` | Skips the confirmation question. |
+| `--only <list>` | Runs only these sections: `settings`, `plugins`, `skills`, `tools`. |
+| `--skip <list>` | Leaves these sections out, e.g. `--skip settings`. |
+| `--force` | Updates plugins and reinstalls skills that are already there. |
+
+The wrappers pass options through: `.\install.ps1 --check` or `./install.sh --only skills`.
+
+The installer is idempotent: run it again and it only installs what is missing. It respects `CLAUDE_CONFIG_DIR`, backs up `settings.json` before it touches it, and only merges the preference keys from [`config/settings.json`](config/settings.json) — your hooks, permissions and other settings stay as they are.
+
+</details>
+
+<p align="center">
+  <img src="assets/terminal.svg" alt="Terminal: the one-line installer clones the repo, shows the plan, then installs 4 plugins, 21 skills and 2 tools. 28 installed, 0 failed." width="100%">
+</p>
+
+## What's inside
+
+<p align="center">
+  <img src="assets/toolbox.svg" alt="Eight groups: Design and UI, Video and Motion, CAD and Hardware, Security research, Code understanding, App Store shipping, Focus, and the claude.ai account" width="100%">
+</p>
+
+### Design & UI
+
+| | What it does | From |
+|---|---|---|
+| **impeccable** | Design vocabulary for the agent: `/impeccable shape`, `critique`, `audit`, `polish`, `animate`, `bolder` … Comes with 5 review subagents and a design-detector hook. | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) |
+| **design-taste-frontend** | The anti-slop frontend skill: company sites with one system, real imagery and a browser-checked finish gate. | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) |
+| **gpt-taste** · **high-end-visual-design** · **industrial-brutalist-ui** · **minimalist-ui** · **stitch-design-taste** · **design-taste-frontend-v1** | Opt-in style presets: GSAP-heavy editorial, high-end agency, industrial brutalist, warm minimalist, Google Stitch `DESIGN.md`, and the original v1. | [Leonxlnx/taste-skill-classics](https://github.com/Leonxlnx/taste-skill-classics) |
+| **brandkit** · **image-to-code** · **imagegen-frontend-web** · **imagegen-frontend-mobile** | Generate the design image first, then build from it: brand boards, web and mobile comps. | [Leonxlnx/imagegen-skills](https://github.com/Leonxlnx/imagegen-skills) |
+| **frontend-design** | Anthropic's guidance for UI that does not read as a template. | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) |
+| **modern-web-guidance** | Current HTML, CSS and client-side JS best practices from the Chrome team. | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) |
+| **logo-design** | From brief to production SVG logos, with test sheets, presentation boards and a 1,400+ logo reference library. | [kaankiziltug/logo-design-skill](https://github.com/kaankiziltug/logo-design-skill) |
+| **unslop** · *plugin* | Turns vibecoded, AI-looking UI into an interface with its own character. | [heydamir/unslop](https://github.com/heydamir/unslop) |
+
+### Video & Motion
+
+| | What it does | From |
+|---|---|---|
+| **hyperframes** · **hyperframes-cli** · **hyperframes-registry** · **media-use** | HTML-to-video: launch films, explainers, captions, ~450 ready-made blocks, music, voiceover and sound effects. | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) |
+| **brag** | `/brag` turns the project you are in into a short launch video. | [latent-spaces/brag](https://github.com/latent-spaces/brag) |
+
+### CAD & Hardware
+
+| | What it does | From |
+|---|---|---|
+| **text-to-cad** · *plugin* | 8 skills (`cad`, `engineering-drawing`, `fea`, `pcb`, `print3d`, `render`, `robot-simulation`, `sendcutsend`) and a local CAD MCP server: STEP/GLB/STL/3MF models, manufacturing checks, drawings, simulations. | [earthtojake/text-to-cad](https://github.com/earthtojake/text-to-cad) |
+| **cad-drawings** | Inspect, compare, measure, edit and plot DWG/DXF drawings without AutoCAD. | [numikel/cad-drawings](https://github.com/numikel/cad-drawings) |
+
+### Code understanding
+
+| | What it does | From |
+|---|---|---|
+| **logictrail** · *plugin, my own* | Ask your codebase how it works. `/logictrail:explain` traces the real execution path behind a question, step by step, with the file and line behind every step. `/logictrail:update` re-runs saved flows after the code changed. | [werlen-nevio/LogicTrail](https://github.com/werlen-nevio/LogicTrail) |
+
+### App Store shipping
+
+| | What it does | From |
+|---|---|---|
+| **app-store-compliance** | Pre-submission audit against the App Store Review Guidelines and Google Play policy: 128 rejection patterns, the `/app-store-audit` command, and a guard hook that stops a store upload while a critical risk stands. | [mjmirza/app-store-compliance](https://github.com/mjmirza/app-store-compliance) |
+
+### Security research
+
+| | What it does | From |
+|---|---|---|
+| **claude-bughunter** · *plugin* | 85 bug-bounty and red-team skills, 16 commands (`/recon`, `/hunt`, `/chain`, `/validate`, `/report`, `/autopilot` …) and an optional HackerOne MCP. **Only for targets you are authorized to test.** | [elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) |
+
+### Focus
+
+| | What it does | From |
+|---|---|---|
+| **i-have-adhd** | `/i-have-adhd` shapes every answer: next action first, numbered steps, no tangents, visible wins. Stays on until "stop adhd mode". | [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) |
+
+### claude.ai account
+
+These are not installed by the repo: they are tied to the claude.ai account and show up by themselves once you log in to Claude Code with it.
+
+- **Connectors (10):** Gmail, Google Calendar, Google Drive, Notion, Atlassian Rovo, Asana, Context7, Expo, Goodnotes, Claude Docs
+- **Account skills (15):** docx, pdf, pptx, xlsx, docs, skill-creator, deep-research, mascot-master-designer, google-workspace, import-memory, morning, artifact-emulator, built-in-browser, chrome-browser, computer-use
+
+Every item with its full description is in the [catalog](docs/CATALOG.md).
+
+## How it fits together
+
+<p align="center">
+  <img src="assets/overview.svg" alt="install.mjs installs settings, 4 plugins, 21 skills and 2 tools; those bring 5 subagents, 4 hooks, 17 slash commands and 2 MCP servers; the claude.ai login adds 10 connectors and 15 account skills" width="100%">
+</p>
+
+[`setup.json`](setup.json) is the single source of truth. [`install.mjs`](install.mjs) reads it and installs four kinds of things:
+
+1. **Settings** — preference keys from [`config/settings.json`](config/settings.json), merged into `~/.claude/settings.json` after a backup.
+2. **Plugins** — `claude plugin marketplace add <repo>` and `claude plugin install <plugin>@<marketplace>`.
+3. **Skills** — `npx skills add <repo> -g -a claude-code -s <names>` with the [skills CLI](https://github.com/vercel-labs/skills), so they land in `~/.claude/skills`.
+4. **Tools** — projects with their own installer, because they bring more than a skill: `npx impeccable install --providers=claude --scope=global` (skill, subagents, hooks) and the App Store guard's `install.sh` (skill, command, hook). The installer checks afterwards that each one really landed in `~/.claude`.
+
+## Hooks
+
+<p align="center">
+  <img src="assets/hooks.svg" alt="SessionStart: impeccable prepares the build session. PreToolUse on Bash or PowerShell: the App Store guard. PostToolUse on Edit or Write: impeccable checks UI files. Stop: impeccable deep pass." width="100%">
+</p>
+
+| Event | Matcher | From | What it does |
+|---|---|---|---|
+| `SessionStart` | — | impeccable | Prepares the build session and loads the design context. |
+| `PreToolUse` | `Bash\|PowerShell` | app-store-compliance | Stops an App Store Connect / Play Console upload while a critical rejection risk stands. |
+| `PostToolUse` | `Edit\|Write` | impeccable | Checks UI files for design slop right after each edit. |
+| `Stop` | — | impeccable | Design deep pass with the full rule set before the turn ends. |
+
+The hooks are written by the tools' own installers, with absolute paths for the machine they run on, so they are not copied from here.
+
+## Settings
+
+```jsonc
+{
+  "model": "opus",
+  "effortLevel": "xhigh",              // and per model: Opus/Fable xhigh, Sonnet medium
+  "theme": "dark",
+  "autoUpdatesChannel": "latest",
+  "agentPushNotifEnabled": true
+}
+```
+
+## Optional: MCP servers
+
+The plugins bring their own MCP servers (`cad` from text-to-cad, `hackerone` from claude-bughunter). One more I use is set up by hand because it needs a local checkout: the **rigby2d** 2D animation editor. See [docs/MCP.md](docs/MCP.md).
+
+## Keeping it current
+
+```bash
+node install.mjs --check        # what is installed, what is missing
+node install.mjs --force        # update plugins, reinstall skills
+node scripts/snapshot.mjs       # what this machine has that setup.json does not (and the reverse)
+```
+
+When I add a skill or plugin, `snapshot.mjs` tells me which repo it came from; I add it to `setup.json` and commit.
+
+<details>
+<summary><b>Retired upstream</b> — skills I still had locally that moved or merged</summary>
+
+| Skill | Now | Why |
+|---|---|---|
+| hyperframes-animation, -core, -creative, -keyframes | `hyperframes` | Folded into the main HyperFrames guides. |
+| hyperframes-audio | `media-use` | Folded into the media guide. |
+| redesign-existing-projects | `design-taste-frontend` | The redesign route now lives in the main taste skill. |
+| full-output-enforcement | — | Removed upstream. |
+
+The installer does not install these; `--check` lists them as legacy if a machine still has them.
+
+</details>
+
+## Repo layout
+
+```
+claude-setup/
+├── setup.json            # everything that gets installed, with sources
+├── install.mjs           # the installer (Node 18+, no dependencies)
+├── install.ps1           # Windows entry point (works with irm | iex)
+├── install.sh            # macOS / Linux / Git Bash entry point (works with curl | bash)
+├── config/settings.json  # preference keys merged into ~/.claude/settings.json
+├── scripts/snapshot.mjs  # compare this machine with setup.json
+├── docs/                 # full catalog, MCP setup
+└── assets/               # the images in this README
+```
+
+## Credits
+
+Every skill and plugin here is the work of its authors, linked above, and keeps its own license (MIT, Apache-2.0, CC-BY-4.0 and OpenRoots ORA, see the [catalog](docs/CATALOG.md#licenses)). This repo holds only install metadata, scripts and docs, under the [MIT license](LICENSE). The installers run code from those repos on your machine: read what you install.

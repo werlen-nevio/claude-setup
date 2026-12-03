@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="376" viewBox="0 0 1280 376" role="img" aria-labelledby="title desc">
+  <title id="title">Where the hooks fire in a session</title>
+  <desc id="desc">SessionStart: impeccable prepares the build session. PreToolUse on Bash or PowerShell: the app-store-compliance guard blocks a store upload while a critical rejection risk stands. PostToolUse on Edit or Write: impeccable checks UI files right after each edit. Stop: impeccable runs a design deep pass.</desc>
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity="0.05"/>
+    </pattern>
+    <linearGradient id="rail" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#3A3A44" stop-opacity="0"/>
+      <stop offset="0.06" stop-color="#3A3A44"/>
+      <stop offset="0.94" stop-color="#3A3A44"/>
+      <stop offset="1" stop-color="#3A3A44" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="1280" height="376" rx="22"/></clipPath>
+    <style>
+      .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
+      .mono { font-family: 'Cascadia Code', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+      .evt { font-size: 15px; font-weight: 700; fill: #F4F1EC; }
+      .card { fill: #141417; stroke: #26262C; }
+      .tag { font-size: 12px; }
+      .match { font-size: 11.5px; fill: #5D5C66; }
+      .txt { font-size: 14.5px; fill: #C9C6CF; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="376" fill="#0C0C0E"/>
+    <rect width="1280" height="376" fill="url(#dots)"/>
+  </g>
+  <rect x="0.5" y="0.5" width="1279" height="375" rx="21.5" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+
+  <text x="48" y="64" class="mono" font-size="13" fill="#E8875B" letter-spacing="2">HOOKS</text>
+  <text x="46" y="106" class="sans" font-size="34" font-weight="700" fill="#F4F1EC" letter-spacing="-0.6">Where the hooks fire in a session</text>
+
+  <!-- rail -->
+  <rect x="40" y="185" width="1200" height="2" fill="url(#rail)"/>
+
+  <!-- tool pill between Pre and Post -->
+  <rect x="572" y="173" width="136" height="26" rx="13" fill="#1B1B1F" stroke="#3A3A44"/>
+  <text x="640" y="190.5" text-anchor="middle" class="mono" font-size="12" fill="#8B8A93">tool runs ↻</text>
+
+  <!-- SessionStart -->
+  <text x="170" y="160" text-anchor="middle" class="mono evt">SessionStart</text>
+  <circle cx="170" cy="186" r="9" fill="#0C0C0E" stroke="#F28C6A" stroke-width="2.5"/>
+  <circle cx="170" cy="186" r="3" fill="#F28C6A"/>
+  <g transform="translate(40 216)">
+    <rect class="card" width="260" height="128" rx="14"/>
+    <text x="20" y="32" class="mono tag" fill="#F28C6A">impeccable</text>
+    <text x="20" y="52" class="mono match">every new session</text>
+    <text x="20" y="86" class="sans txt">Prepares the build session</text>
+    <text x="20" y="108" class="sans txt">and loads the design context.</text>
+  </g>
+
+  <!-- PreToolUse -->
+  <text x="470" y="160" text-anchor="middle" class="mono evt">PreToolUse</text>
+  <circle cx="470" cy="186" r="9" fill="#0C0C0E" stroke="#F5C451" stroke-width="2.5"/>
+  <circle cx="470" cy="186" r="3" fill="#F5C451"/>
+  <g transform="translate(340 216)">
+    <rect class="card" width="260" height="128" rx="14"/>
+    <text x="20" y="32" class="mono tag" fill="#F5C451">app-store-compliance</text>
+    <text x="20" y="52" class="mono match">matcher: Bash | PowerShell</text>
+    <text x="20" y="86" class="sans txt">Stops a store upload while a</text>
+    <text x="20" y="108" class="sans txt">critical rejection risk stands.</text>
+  </g>
+
+  <!-- PostToolUse -->
+  <text x="810" y="160" text-anchor="middle" class="mono evt">PostToolUse</text>
+  <circle cx="810" cy="186" r="9" fill="#0C0C0E" stroke="#F28C6A" stroke-width="2.5"/>
+  <circle cx="810" cy="186" r="3" fill="#F28C6A"/>
+  <g transform="translate(680 216)">
+    <rect class="card" width="260" height="128" rx="14"/>
+    <text x="20" y="32" class="mono tag" fill="#F28C6A">impeccable</text>
+    <text x="20" y="52" class="mono match">matcher: Edit | Write</text>
+    <text x="20" y="86" class="sans txt">Checks UI files for design</text>
+    <text x="20" y="108" class="sans txt">slop right after each edit.</text>
+  </g>
+
+  <!-- Stop -->
+  <text x="1110" y="160" text-anchor="middle" class="mono evt">Stop</text>
+  <circle cx="1110" cy="186" r="9" fill="#0C0C0E" stroke="#F28C6A" stroke-width="2.5"/>
+  <circle cx="1110" cy="186" r="3" fill="#F28C6A"/>
+  <g transform="translate(980 216)">
+    <rect class="card" width="260" height="128" rx="14"/>
+    <text x="20" y="32" class="mono tag" fill="#F28C6A">impeccable</text>
+    <text x="20" y="52" class="mono match">end of every turn</text>
+    <text x="20" y="86" class="sans txt">Design deep pass with the</text>
+    <text x="20" y="108" class="sans txt">full rule set before handing back.</text>
+  </g>
+</svg>
