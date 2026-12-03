@@ -2,7 +2,23 @@
 
 Everything in [`setup.json`](../setup.json), grouped by what it is for, with the description each author ships. Generated from the installed skills; descriptions are shortened to their first sentences.
 
-[Plugins](#plugins) · [Skills](#skills) · [Tools](#tools) · [Subagents](#subagents) · [claude.ai account](#claudeai-account) · [Licenses](#licenses)
+[Guard](#guard) · [Plugins](#plugins) · [Skills](#skills) · [Tools](#tools) · [Subagents](#subagents) · [claude.ai account](#claudeai-account) · [Licenses](#licenses)
+
+## Guard
+
+Installed first, so every plugin and skill below is scanned before it lands. See the [README](../README.md#guard-every-skill-is-checked-first).
+
+### SkillSpector
+
+NVIDIA's security scanner for agent skills: 71 static patterns (prompt injection, exfiltration, supply chain, MCP tool poisoning …), YARA, AST and taint analysis, and a 0–100 risk score.
+
+Source: [NVIDIA/SkillSpector](https://github.com/NVIDIA/SkillSpector) · install: `uv tool install --python 3.13 git+https://github.com/NVIDIA/SkillSpector.git`
+
+| Skill | What it does |
+|---|---|
+| `skill-inspector` | Review AI agent skills before installation using NVIDIA SkillSpector and source-aware semantic review. Use when asked whether a skill or downloaded skill folder is safe, trustworthy, installable, over-permissioned, or malicious. |
+
+- **Hooks:** PreToolUse (Bash|PowerShell): `skillspector-gate` scans a skill or plugin before a command installs it and asks unless the scan is clean. Source: [`hooks/skillspector-gate.mjs`](../hooks/skillspector-gate.mjs), my own.
 
 ## Plugins
 
@@ -114,16 +130,16 @@ Design vocabulary for the agent: /impeccable shape, critique, audit, polish, ani
 - **Agents:** `impeccable-asset-producer`, `impeccable-documenter`, `impeccable-finish-reviewer`, `impeccable-manual-edit-applier`, `impeccable-motion-reviewer`
 - **Hooks:** SessionStart: prepare build session, PostToolUse (Edit|Write): check UI changes, Stop: design deep pass
 
-Source: [pbakaus/impeccable](https://github.com/pbakaus/impeccable) · install: `npx impeccable install -y --providers=claude --scope=global`
+Source: [pbakaus/impeccable](https://github.com/pbakaus/impeccable) · install: `IMPECCABLE_NO_TELEMETRY=1 npx impeccable install -y --providers=claude --scope=global` (telemetry and the update check are on by default; the variable turns both off)
 
 ### app-store-compliance
 
 Pre-submission audit against the App Store Review Guidelines and Google Play policy: 128 rejection patterns, a /app-store-audit command and a guard hook that stops a store upload while a critical risk stands.
 
 - **Commands:** `/app-store-audit`
-- **Hooks:** PreToolUse (Bash|PowerShell): block store submits with critical rejection risks
+- **Hooks:** PreToolUse (Bash|PowerShell): block store submits with critical rejection risks. Registered as `PYTHONSAFEPATH=1 bash ~/.claude/hooks/app-store-compliance-guard.sh`, so its `python3 -c` calls never import a module from the project folder.
 
-Source: [mjmirza/app-store-compliance](https://github.com/mjmirza/app-store-compliance) · install: `git clone https://github.com/mjmirza/app-store-compliance ~/repositories/app-store-compliance && bash ~/repositories/app-store-compliance/scripts/install.sh`
+Source: [mjmirza/app-store-compliance](https://github.com/mjmirza/app-store-compliance) · install: `git clone https://github.com/mjmirza/app-store-compliance ~/repositories/app-store-compliance && bash ~/repositories/app-store-compliance/scripts/install.sh`, then put `PYTHONSAFEPATH=1 ` in front of the hook command it adds (`install.mjs` does that itself)
 
 ## Subagents
 
@@ -164,5 +180,6 @@ Each project keeps its own license. This repo only links to them.
 | [earthtojake/text-to-cad](https://github.com/earthtojake/text-to-cad) | MIT |
 | [elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) | MIT |
 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 |
+| [NVIDIA/SkillSpector](https://github.com/NVIDIA/SkillSpector) | Apache-2.0 |
 | [mjmirza/app-store-compliance](https://github.com/mjmirza/app-store-compliance) | OpenRoots ORA 2.3 |
 | [jaisurya-dev-art/rigby2d](https://github.com/jaisurya-dev-art/rigby2d) | Apache-2.0 |

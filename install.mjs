@@ -4,17 +4,20 @@
  *
  * Installs the Claude Code plugins, skills, tools and settings listed in setup.json.
  * Plugins and skills are pulled fresh from their original GitHub repos; nothing
- * third-party is vendored here.
+ * third-party is vendored here. The guard (NVIDIA SkillSpector, the skill-inspector
+ * skill and the skillspector-gate hook) goes in first, and every plugin and skill is
+ * scanned with it before it is installed.
  *
  *   node install.mjs                 show the plan, confirm, install what is missing
  *   node install.mjs --check         show what is installed and what is missing
  *   node install.mjs --dry-run       print every command without running anything
- *   node install.mjs --yes           do not ask for confirmation
- *   node install.mjs --only skills   run only some sections (settings,plugins,skills,tools)
+ *   node install.mjs --yes           do not ask for confirmation (flagged items are skipped)
+ *   node install.mjs --only skills   run only some sections (settings,guard,plugins,skills,tools)
  *   node install.mjs --skip tools    leave some sections out
  *   node install.mjs --force         reinstall / update items that are already there
+ *   node install.mjs --no-scan       install without the SkillSpector scan
  *
- * Needs Node 18+, git and Claude Code. Respects CLAUDE_CONFIG_DIR.
+ * Needs Node 18+, git and Claude Code (uv for SkillSpector). Respects CLAUDE_CONFIG_DIR.
  */
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -27,7 +30,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const IS_WIN = process.platform === 'win32';
 const HOME = os.homedir();
-const SECTIONS = ['settings', 'plugins', 'skills', 'tools'];
+const SECTIONS = ['settings', 'guard', 'plugins', 'skills', 'tools'];
 
 // ───────────────────────────── output ─────────────────────────────
 
@@ -46,7 +49,7 @@ const heading = (title, note = '') => log(`\n${c.bold(c.accent('▍'))}${c.bold(
 // ───────────────────────────── args ─────────────────────────────
 
 function parseArgs(argv) {
-  const opts = { check: false, dryRun: false, yes: false, force: false, help: false, only: null, skip: [] };
+  const opts = { check: false, dryRun: false, yes: false, force: false, scan: true, help: false, only: null, skip: [] };
   const list = (v, flag) => {
     if (!v || v.startsWith('-')) fail(`${flag} needs a value, e.g. ${flag} skills,plugins`);
     return v.split(',').map((s) => s.trim()).filter(Boolean);
@@ -57,6 +60,7 @@ function parseArgs(argv) {
     else if (a === '--dry-run') opts.dryRun = true;
     else if (a === '-y' || a === '--yes') opts.yes = true;
     else if (a === '--force') opts.force = true;
+    else if (a === '--no-scan') opts.scan = false;
     else if (a === '-h' || a === '--help') opts.help = true;
     else if (a === '--only') opts.only = list(argv[++i], '--only');
     else if (a === '--skip') opts.skip = list(argv[++i], '--skip');
@@ -79,10 +83,11 @@ ${c.bold('Usage')}
 ${c.bold('Options')}
   --check            show what is installed and what is missing, change nothing
   --dry-run          print every command without running it
-  -y, --yes          do not ask for confirmation
+  -y, --yes          do not ask for confirmation (items SkillSpector flags are skipped)
   --only <list>      only these sections: ${SECTIONS.join(', ')}
   --skip <list>      leave these sections out
   --force            reinstall / update items that are already installed
+  --no-scan          install plugins and skills without the SkillSpector scan
   -h, --help         this help
 
 ${c.bold('Environment')}
@@ -112,22 +117,24 @@ function which(cmd) {
 const quoteWin = (a) => (/[\s"&|<>^()%!,;=]/.test(a) ? `"${a.replace(/"/g, '\\"')}"` : a);
 const display = (cmd, args) => [cmd, ...args].map((a) => (/\s/.test(a) ? `"${a}"` : a)).join(' ');
 
-function spawn(cmd, args, { cwd, capture = false } = {}) {
+function spawn(cmd, args, { cwd, capture = false, env } = {}) {
   // .cmd/.bat shims (npx, npm-installed claude) need a shell on Windows; absolute .exe paths do not.
   const useShell = IS_WIN && !(path.isAbsolute(cmd) && /\.exe$/i.test(cmd));
   const stdio = capture ? ['ignore', 'pipe', 'pipe'] : 'inherit';
+  const procEnv = env ? { ...process.env, ...env } : undefined;
   const res = useShell
-    ? spawnSync([cmd, ...args].map(quoteWin).join(' '), { cwd, stdio, shell: true, encoding: 'utf8' })
-    : spawnSync(cmd, args, { cwd, stdio, encoding: 'utf8' });
+    ? spawnSync([cmd, ...args].map(quoteWin).join(' '), { cwd, stdio, shell: true, encoding: 'utf8', env: procEnv })
+    : spawnSync(cmd, args, { cwd, stdio, encoding: 'utf8', env: procEnv });
   if (res.error) return { ok: false, error: res.error.message, stdout: '' };
   return { ok: res.status === 0, code: res.status, stdout: res.stdout ?? '' };
 }
 
 let OPTS;
-function run(cmd, args, { cwd } = {}) {
-  log(`    ${c.dim('$ ' + display(path.isAbsolute(cmd) ? path.basename(cmd) : cmd, args))}`);
+function run(cmd, args, { cwd, env } = {}) {
+  const envShown = Object.entries(env ?? {}).map(([k, v]) => `${k}=${v} `).join('');
+  log(`    ${c.dim('$ ' + envShown + display(path.isAbsolute(cmd) ? path.basename(cmd) : cmd, args))}`);
   if (OPTS.dryRun) return { ok: true, dry: true };
-  const r = spawn(cmd, args, { cwd });
+  const r = spawn(cmd, args, { cwd, env });
   if (!r.ok) log(`    ${sym.warn} ${c.yellow(r.error ?? `exited with code ${r.code}`)}`);
   return r;
 }
@@ -173,6 +180,21 @@ function knownMarketplaces(haveClaude) {
 const pluginInstalled = (ids, p) => ids.some((id) => id.split('@')[0] === p.id);
 const hasSkill = (name) => fs.existsSync(path.join(CLAUDE_DIR, 'skills', name, 'SKILL.md'));
 const hasPath = (rel) => fs.existsSync(path.join(CLAUDE_DIR, rel));
+
+function hookRegistered(h) {
+  const settings = readJson(path.join(CLAUDE_DIR, 'settings.json'), {});
+  const name = path.basename(h.file);
+  return (settings.hooks?.[h.event] ?? []).some((e) => (e.hooks ?? []).some((x) => String(x.command ?? '').includes(name)));
+}
+const hookInstalled = (h) => hasPath(path.join('hooks', path.basename(h.file))) && hookRegistered(h);
+
+function backupSettings(file) {
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace('T', '-').slice(0, 15);
+  let name = `${file}.bak-${stamp}`;
+  for (let i = 2; fs.existsSync(name); i++) name = `${file}.bak-${stamp}-${i}`;
+  fs.copyFileSync(file, name);
+  log(`    ${c.dim(`backup: ${path.basename(name)}`)}`);
+}
 
 function settingsDiff(manifest) {
   const wanted = readJson(path.join(ROOT, manifest.settings), null);
@@ -233,16 +255,148 @@ function doSettings(manifest) {
   }
   if (OPTS.dryRun) return record('settings', 'preferences', 'planned', `${d.changes.length} key(s)`);
   fs.mkdirSync(CLAUDE_DIR, { recursive: true });
-  if (d.existed) {
-    const stamp = new Date().toISOString().replace(/[-:]/g, '').replace('T', '-').slice(0, 15);
-    fs.copyFileSync(d.file, `${d.file}.bak-${stamp}`);
-    log(`    ${c.dim(`backup: settings.json.bak-${stamp}`)}`);
-  }
+  if (d.existed) backupSettings(d.file);
   fs.writeFileSync(d.file, JSON.stringify(d.next, null, 2) + '\n');
   record('settings', 'preferences', 'installed', `${d.changes.length} key(s) merged`);
 }
 
-function doPlugins(manifest, env) {
+// ───────────────────────────── guard ─────────────────────────────
+
+const GATE = path.join(ROOT, 'hooks', 'skillspector-gate.mjs');
+
+function registerHook(h) {
+  const file = path.join(CLAUDE_DIR, 'settings.json');
+  let settings = {};
+  if (fs.existsSync(file)) {
+    try { settings = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return false; }
+    backupSettings(file);
+  }
+  const target = path.join(CLAUDE_DIR, 'hooks', path.basename(h.file)).replace(/\\/g, '/');
+  settings.hooks ??= {};
+  settings.hooks[h.event] ??= [];
+  settings.hooks[h.event].push({
+    matcher: h.matcher,
+    hooks: [{ type: 'command', command: `node "${target}"`, timeout: h.timeout, statusMessage: h.statusMessage }],
+  });
+  fs.writeFileSync(file, JSON.stringify(settings, null, 2) + '\n');
+  return true;
+}
+
+let scannerChecked = false;
+/**
+ * Runs the skillspector-gate hook on the install command before it runs. True when the
+ * install may go ahead: a clean SAFE scan, or the user says yes to a flagged one.
+ */
+async function scanGate(command, env) {
+  if (!OPTS.scan) return true;
+  if (OPTS.dryRun) { log(`    ${c.dim('scan with SkillSpector first')}`); return true; }
+  if (!env.skillspector && !scannerChecked) {
+    scannerChecked = true;
+    log(`    ${sym.warn} ${c.yellow('SkillSpector is not installed, so this cannot be scanned.')} ${c.dim('(guard section, needs uv)')}`);
+    if (OPTS.yes || !(await confirm(`    Install plugins and skills without scanning? ${c.dim('[y/N]')} `, false))) return false;
+    OPTS.scan = false;
+    return true;
+  }
+  if (!env.skillspector) return false;
+  log(`    ${c.dim('scanning with SkillSpector …')}`);
+  const r = spawnSync(process.execPath, [GATE], {
+    input: JSON.stringify({ tool_name: 'Bash', cwd: HOME, tool_input: { command } }),
+    encoding: 'utf8', maxBuffer: 64 * 1024 * 1024,
+  });
+  let out = null;
+  try { out = JSON.parse(r.stdout).hookSpecificOutput; } catch { /* no result */ }
+  if (out && !out.permissionDecision) { log(`    ${sym.ok} ${c.dim('SkillSpector: clean (SAFE)')}`); return true; }
+  const reason = out?.permissionDecisionReason ?? `the scan gave no result${r.stderr ? `: ${r.stderr.trim().slice(0, 200)}` : ''}`;
+  for (const l of reason.split('\n')) log(`    ${c.yellow(l)}`);
+  if (OPTS.yes) return false;
+  return confirm(`    Install anyway? ${c.dim('[y/N]')} `, false);
+}
+
+async function installSkillSource(section, src, env, scan) {
+  const missing = src.skills.filter((s) => OPTS.force || !hasSkill(s));
+  for (const s of src.skills.filter((s) => !missing.includes(s))) record(section, s, 'present');
+  if (!missing.length) return;
+  if (!env.npx && !OPTS.dryRun) { for (const s of missing) record(section, s, 'failed', 'npx not found'); return; }
+  log(`    ${c.dim(src.source)}`);
+  const args = ['-y', 'skills@latest', 'add', src.source, '-g', '-y', '-a', 'claude-code', '-s', ...missing];
+  if (scan && !(await scanGate(display('npx', args), env))) {
+    for (const s of missing) record(section, s, 'skipped', 'flagged by SkillSpector, not installed');
+    return;
+  }
+  const r = run('npx', args);
+  for (const s of missing) {
+    const ok = r.dry ? 'planned' : r.ok && hasSkill(s) ? 'installed' : 'failed';
+    record(section, s, ok, ok === 'failed' && r.ok ? 'not found after install' : '');
+  }
+}
+
+async function doGuard(manifest, env) {
+  const g = manifest.guard;
+  heading('Guard', 'SkillSpector checks every plugin and skill before it is installed');
+
+  const cli = g.cli;
+  if (env.skillspector && !OPTS.force) record('guard', cli.id, 'present');
+  else if (!env.uv && !OPTS.dryRun) record('guard', cli.id, 'failed', 'uv not found: https://docs.astral.sh/uv/');
+  else {
+    const r = run('uv', ['tool', 'install', ...(OPTS.force ? ['--force'] : []), '--python', cli.python, cli.package]);
+    if (r.ok && !r.dry) env.skillspector = which(cli.command);
+    const status = r.dry ? 'planned' : r.ok && env.skillspector ? 'installed' : 'failed';
+    record('guard', cli.id, status, r.ok && !r.dry && !env.skillspector ? `installed, but ${cli.command} is not on PATH yet (uv tool update-shell, then open a new terminal)` : '');
+  }
+
+  // The guard's own skill comes from the scanner's repo, so it is not scanned by itself.
+  for (const src of g.skills) await installSkillSource('guard', src, env, false);
+
+  for (const h of g.hooks) {
+    const src = path.join(ROOT, h.file);
+    const dest = path.join(CLAUDE_DIR, 'hooks', path.basename(h.file));
+    const current = fs.existsSync(dest) && fs.readFileSync(dest, 'utf8') === fs.readFileSync(src, 'utf8');
+    const registered = hookRegistered(h);
+    if (current && registered) { record('guard', h.id, 'present'); continue; }
+    log(`    ${c.dim(`copy ${h.file} → ${pretty(dest)}${registered ? '' : `; add ${h.event} (${h.matcher}) to settings.json`}`)}`);
+    if (OPTS.dryRun) { record('guard', h.id, 'planned'); continue; }
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.copyFileSync(src, dest);
+    if (!registered && !registerHook(h)) { record('guard', h.id, 'failed', 'settings.json is not valid JSON, hook not registered'); continue; }
+    record('guard', h.id, 'installed', registered ? 'updated' : '');
+  }
+}
+
+// ───────────────────────────── plugins, skills, tools ─────────────────────────────
+
+const installedCommit = (id) => readJson(path.join(CLAUDE_DIR, 'plugins', 'installed_plugins.json'), {}).plugins?.[id]?.[0]?.gitCommitSha ?? null;
+
+/** The marketplace checkout's commit, when the plugin lives inside the marketplace repo itself (a relative source). */
+function inRepoMarketplaceCommit(market, name) {
+  const loc = readJson(path.join(CLAUDE_DIR, 'plugins', 'known_marketplaces.json'), {})[market]?.installLocation;
+  if (!loc) return null;
+  const entry = (readJson(path.join(loc, '.claude-plugin', 'marketplace.json'), {}).plugins ?? []).find((x) => x.name === name);
+  if (typeof entry?.source !== 'string') return null;
+  const r = spawn('git', ['-C', loc, 'rev-parse', 'HEAD'], { capture: true });
+  return r.ok ? r.stdout.trim() : null;
+}
+
+/**
+ * --force on an installed plugin: refresh its marketplace, scan the new source, then update.
+ * `claude plugin update` goes by the version number, so a plugin that ships new commits under the
+ * same version stays old; when its marketplace moved past the installed commit it is reinstalled
+ * (its data folder is kept).
+ */
+async function updatePlugin(installedId, env) {
+  const [name, market] = installedId.split('@');
+  if (market) run('claude', ['plugin', 'marketplace', 'update', market]);
+  if (!(await scanGate(`claude plugin install ${installedId}`, env))) return { ok: false, skipped: true };
+  const r = run('claude', ['plugin', 'update', installedId]);
+  if (!r.ok || r.dry || !market) return r;
+  const head = inRepoMarketplaceCommit(market, name);
+  const have = installedCommit(installedId);
+  if (!head || !have || head === have) return r;
+  log(`    ${c.dim(`same version number, but ${have.slice(0, 7)} → ${head.slice(0, 7)}: reinstall`)}`);
+  const u = run('claude', ['plugin', 'uninstall', installedId, '--keep-data']);
+  return u.ok ? run('claude', ['plugin', 'install', installedId, '--scope', 'user']) : u;
+}
+
+async function doPlugins(manifest, env) {
   heading('Plugins', `${manifest.plugins.length} from their GitHub marketplaces`);
   if (!env.claude && !OPTS.dryRun) {
     for (const p of manifest.plugins) record('plugins', p.id, 'failed', 'Claude Code CLI not found');
@@ -256,7 +410,8 @@ function doPlugins(manifest, env) {
     if (there && !OPTS.force) { record('plugins', p.id, 'present'); continue; }
     if (there) {
       const installedId = ids.find((id) => id.split('@')[0] === p.id);
-      record('plugins', p.id, outcome(run('claude', ['plugin', 'update', installedId])), 'update');
+      const r = await updatePlugin(installedId, env);
+      record('plugins', p.id, r.skipped ? 'skipped' : outcome(r), r.skipped ? 'flagged by SkillSpector, not updated' : 'update');
       continue;
     }
     if (!markets.has(p.marketplaceName)) {
@@ -264,35 +419,67 @@ function doPlugins(manifest, env) {
       if (!m.ok) { record('plugins', p.id, 'failed', `could not add marketplace ${p.marketplace}`); continue; }
       markets.add(p.marketplaceName);
     }
+    // The marketplace is known now, so the gate can find the plugin's own source and scan it.
+    if (!(await scanGate(`claude plugin install ${fullId}`, env))) {
+      record('plugins', p.id, 'skipped', 'flagged by SkillSpector, not installed');
+      continue;
+    }
     record('plugins', p.id, outcome(run('claude', ['plugin', 'install', fullId, '--scope', 'user'])));
   }
 }
 
-function doSkills(manifest, env) {
+async function doSkills(manifest, env) {
   const total = manifest.skills.reduce((n, s) => n + s.skills.length, 0);
   heading('Skills', `${total} from ${manifest.skills.length} repos via the skills CLI`);
-  for (const src of manifest.skills) {
-    const missing = src.skills.filter((s) => OPTS.force || !hasSkill(s));
-    for (const s of src.skills.filter((s) => !missing.includes(s))) record('skills', s, 'present');
-    if (!missing.length) continue;
-    if (!env.npx && !OPTS.dryRun) { for (const s of missing) record('skills', s, 'failed', 'npx not found'); continue; }
-    log(`    ${c.dim(src.source)}`);
-    const r = run('npx', ['-y', 'skills@latest', 'add', src.source, '-g', '-y', '-a', 'claude-code', '-s', ...missing]);
-    for (const s of missing) {
-      const ok = r.dry ? 'planned' : r.ok && hasSkill(s) ? 'installed' : 'failed';
-      record('skills', s, ok, ok === 'failed' && r.ok ? 'not found after install' : '');
+  for (const src of manifest.skills) await installSkillSource('skills', src, env, true);
+}
+
+/** Settings hook entries running exactly `command` (a tool's own registration, without our prefix). */
+function plainHookCount(command) {
+  const s = readJson(path.join(CLAUDE_DIR, 'settings.json'), {});
+  return Object.values(s.hooks ?? {}).flat().flatMap((e) => e.hooks ?? []).filter((h) => h.command === command).length;
+}
+
+/**
+ * A tool hook that needs a prefix (setup.json `hardenHook`): its installer only knows the plain command,
+ * so after every run it may add the plain entry again. Keep one entry, prefixed.
+ */
+function hardenHook(t) {
+  const hh = t.hardenHook;
+  if (!hh || OPTS.dryRun) return;
+  const file = path.join(CLAUDE_DIR, 'settings.json');
+  let s;
+  try { s = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return; }
+  const want = `${hh.prefix} ${hh.command}`;
+  let kept = false;
+  let changed = false;
+  for (const ev of Object.keys(s.hooks ?? {})) {
+    for (const e of s.hooks[ev]) {
+      e.hooks = (e.hooks ?? []).flatMap((h) => {
+        if (h.command !== want && h.command !== hh.command) return [h];
+        if (kept) { changed = true; return []; }
+        kept = true;
+        if (h.command === want) return [h];
+        changed = true;
+        return [{ ...h, command: want }];
+      });
     }
+    s.hooks[ev] = s.hooks[ev].filter((e) => e.hooks.length);
   }
+  if (!changed) return;
+  backupSettings(file);
+  fs.writeFileSync(file, JSON.stringify(s, null, 2) + '\n');
+  log(`    ${sym.ok} ${c.dim(`hook runs as: ${want}`)}`);
 }
 
 function doTools(manifest, env) {
-  heading('Tools', 'with their own installers (skills + agents + hooks)');
+  heading('Tools', 'with their own installers (skills + agents + hooks), not scanned: read them');
   for (const t of manifest.tools) {
-    if (hasPath(t.detect) && !OPTS.force) { record('tools', t.id, 'present'); continue; }
+    if (hasPath(t.detect) && !OPTS.force) { hardenHook(t); record('tools', t.id, 'present'); continue; }
     if (t.type === 'npx') {
       if (!env.npx && !OPTS.dryRun) { record('tools', t.id, 'failed', 'npx not found'); continue; }
       // Run from the home folder so the tool's own installer cannot mistake this repo for a project to install into.
-      const r = run('npx', ['-y', `${t.package}@latest`, ...t.args], { cwd: t.cwd ? path.resolve(expandHome(t.cwd)) : HOME });
+      const r = run('npx', ['-y', `${t.package}@latest`, ...t.args], { cwd: t.cwd ? path.resolve(expandHome(t.cwd)) : HOME, env: t.env });
       recordTool(t, r);
     } else if (t.type === 'git-script') {
       const dir = path.resolve(expandHome(t.dir));
@@ -304,7 +491,8 @@ function doTools(manifest, env) {
         : run('git', ['clone', '--depth', '1', t.repo, dir]);
       if (!fetch.ok) { record('tools', t.id, 'failed', 'git clone/pull failed'); continue; }
       const script = path.join(dir, t.script).replace(/\\/g, '/');
-      recordTool(t, run(bash ?? 'bash', [script, ...t.args], { cwd: HOME }));
+      recordTool(t, run(bash ?? 'bash', [script, ...t.args], { cwd: HOME, env: t.env }));
+      hardenHook(t);
     } else {
       record('tools', t.id, 'failed', `unknown tool type ${t.type}`);
     }
@@ -328,6 +516,11 @@ function doCheck(manifest, env) {
     for (const ch of d.changes) log(`    ${c.dim(ch.key.padEnd(44))} ${c.dim(JSON.stringify(ch.from) ?? '—')} ${c.cyan('→')} ${JSON.stringify(ch.to)}`);
   }
 
+  heading('Guard');
+  line(tally(Boolean(env.skillspector)), manifest.guard.cli.id, env.skillspector ? '' : 'uv tool install …');
+  for (const src of manifest.guard.skills) for (const s of src.skills) line(tally(hasSkill(s)), s, src.source);
+  for (const h of manifest.guard.hooks) line(tally(hookInstalled(h)), h.id, `${h.event} ${h.matcher}`);
+
   heading('Plugins');
   const ids = installedPluginIds(env.claude);
   for (const p of manifest.plugins) {
@@ -339,7 +532,13 @@ function doCheck(manifest, env) {
   for (const src of manifest.skills) for (const s of src.skills) line(tally(hasSkill(s)), s, src.source);
 
   heading('Tools');
-  for (const t of manifest.tools) line(tally(hasPath(t.detect)), t.id);
+  for (const t of manifest.tools) {
+    line(tally(hasPath(t.detect)), t.id);
+    if (t.hardenHook && plainHookCount(t.hardenHook.command)) {
+      tally(false);
+      log(`    ${sym.warn} ${c.yellow(`hook runs without ${t.hardenHook.prefix}`)} ${c.dim('(run node install.mjs --only tools to fix it)')}`);
+    }
+  }
 
   const legacy = manifest.retired.filter((r) => hasSkill(r.name));
   if (legacy.length) {
@@ -352,13 +551,14 @@ function doCheck(manifest, env) {
 
 // ───────────────────────────── main ─────────────────────────────
 
-async function confirm(question) {
+async function confirm(question, defaultYes = true) {
   if (OPTS.yes || OPTS.dryRun) return true;
   if (!process.stdin.isTTY) fail('no terminal to ask for confirmation; run again with --yes');
   const rl = createInterface({ input: process.stdin, output: process.stdout });
   const answer = (await rl.question(question)).trim().toLowerCase();
   rl.close();
-  return answer === '' || answer === 'y' || answer === 'yes' || answer === 'j' || answer === 'ja';
+  if (answer === '') return defaultYes;
+  return ['y', 'yes', 'j', 'ja'].includes(answer);
 }
 
 async function main() {
@@ -371,11 +571,14 @@ async function main() {
   const manifest = readJson(path.join(ROOT, 'setup.json'), null);
   if (!manifest) fail('cannot read setup.json next to install.mjs');
 
-  const env = { claude: which('claude'), git: which('git'), npx: which('npx') };
+  const env = {
+    claude: which('claude'), git: which('git'), npx: which('npx'), uv: which('uv'),
+    skillspector: which(manifest.guard.cli.command),
+  };
 
   log(`\n  ${c.bold(c.accent('claude-setup'))}  ${c.dim('·')}  ${c.dim(manifest.repo)}`);
   log(`  ${c.dim('config dir')}  ${pretty(CLAUDE_DIR)}`);
-  log(`  ${c.dim('tools     ')}  claude ${env.claude ? sym.ok : sym.miss}   git ${env.git ? sym.ok : sym.miss}   npx ${env.npx ? sym.ok : sym.miss}`);
+  log(`  ${c.dim('tools     ')}  claude ${env.claude ? sym.ok : sym.miss}   git ${env.git ? sym.ok : sym.miss}   npx ${env.npx ? sym.ok : sym.miss}   uv ${env.uv ? sym.ok : sym.miss}   skillspector ${env.skillspector ? sym.ok : sym.miss}`);
 
   if (OPTS.check) return doCheck(manifest, env);
 
@@ -387,20 +590,25 @@ async function main() {
   const skillCount = manifest.skills.reduce((n, s) => n + s.skills.length, 0);
   const plan = {
     settings: 'model, effort, theme & co. merged into settings.json (backup first)',
+    guard: `${manifest.guard.cli.id} CLI, ${manifest.guard.skills.flatMap((s) => s.skills).join(', ')}, ${manifest.guard.hooks.map((h) => h.id).join(', ')} hook`,
     plugins: manifest.plugins.map((p) => p.id).join(', '),
     skills: `${skillCount} skills from ${manifest.skills.length} repos`,
     tools: manifest.tools.map((t) => t.id).join(', '),
   };
   log('');
   for (const s of sections) log(`  ${c.accent(s.padEnd(9))} ${plan[s]}`);
+  if (OPTS.scan && (sections.includes('plugins') || sections.includes('skills'))) {
+    log(`\n  ${c.dim('Every plugin and skill is scanned with SkillSpector first; flagged ones are only installed if you say yes')}${OPTS.yes ? c.dim(' (with --yes they are skipped)') : ''}${c.dim('.')}`);
+  }
   if (OPTS.dryRun) log(`\n  ${c.yellow('dry run')} ${c.dim('— nothing will be changed')}`);
   log('');
 
   if (!(await confirm(`  Install now? ${c.dim('[Y/n]')} `))) { log('  Cancelled.'); return; }
 
   if (sections.includes('settings')) doSettings(manifest);
-  if (sections.includes('plugins')) doPlugins(manifest, env);
-  if (sections.includes('skills')) doSkills(manifest, env);
+  if (sections.includes('guard')) await doGuard(manifest, env);
+  if (sections.includes('plugins')) await doPlugins(manifest, env);
+  if (sections.includes('skills')) await doSkills(manifest, env);
   if (sections.includes('tools')) doTools(manifest, env);
 
   const n = (st) => results.filter((r) => r.status === st).length;
