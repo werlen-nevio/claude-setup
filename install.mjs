@@ -12,7 +12,7 @@
  *   node install.mjs --check         show what is installed and what is missing
  *   node install.mjs --dry-run       print every command without running anything
  *   node install.mjs --yes           do not ask for confirmation (flagged items are skipped)
- *   node install.mjs --only skills   run only some sections (settings,guard,plugins,skills,tools)
+ *   node install.mjs --only skills   run only some sections (settings,guard,plugins,skills,tools,mcp)
  *   node install.mjs --skip tools    leave some sections out
  *   node install.mjs --force         reinstall / update items that are already there
  *   node install.mjs --no-scan       install without the SkillSpector scan
@@ -30,7 +30,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const IS_WIN = process.platform === 'win32';
 const HOME = os.homedir();
-const SECTIONS = ['settings', 'guard', 'plugins', 'skills', 'tools'];
+const SECTIONS = ['settings', 'guard', 'plugins', 'skills', 'tools', 'mcp'];
 
 // ───────────────────────────── output ─────────────────────────────
 
@@ -515,10 +515,37 @@ function hardenHook(t) {
   log(`    ${sym.ok} ${c.dim(`hook runs as: ${want}`)}`);
 }
 
+/** The `allowed-tools` line in a skill's frontmatter, if there is one. */
+function allowedToolsLine(file) {
+  let text;
+  try { text = fs.readFileSync(file, 'utf8'); } catch { return null; }
+  const lines = text.split('\n');
+  if (lines[0].trim() !== '---') return null;
+  const end = lines.findIndex((l, i) => i > 0 && l.trim() === '---');
+  const at = lines.findIndex((l, i) => i > 0 && i < end && l.startsWith('allowed-tools:'));
+  return end > 0 && at > 0 ? { lines, at } : null;
+}
+
+/**
+ * A skill's `allowed-tools` line lets its commands run without a permission prompt. Where a
+ * tool's skill pre-approves more than it should (playwright-cli: `run-code`, `npx playwright`),
+ * the line is taken out, so those commands ask like any other.
+ */
+function stripAllowedTools(t) {
+  if (!t.stripAllowedTools) return;
+  const file = path.join(CLAUDE_DIR, t.stripAllowedTools);
+  if (OPTS.dryRun) { log(`    ${c.dim(`then remove allowed-tools from ${pretty(file)}`)}`); return; }
+  const found = allowedToolsLine(file);
+  if (!found) return;
+  found.lines.splice(found.at, 1);
+  fs.writeFileSync(file, found.lines.join('\n'));
+  log(`    ${c.dim(`allowed-tools removed from ${pretty(file)}: its commands ask first`)}`);
+}
+
 function doTools(manifest, env) {
   heading('Tools', 'with their own installers (skills + agents + hooks), not scanned: read them');
   for (const t of manifest.tools) {
-    if (hasPath(t.detect) && !OPTS.force) { hardenHook(t); record('tools', t.id, 'present'); continue; }
+    if (hasPath(t.detect) && !OPTS.force) { hardenHook(t); stripAllowedTools(t); record('tools', t.id, 'present'); continue; }
     if (t.type === 'npx') {
       if (!env.npx && !OPTS.dryRun) { record('tools', t.id, 'failed', 'npx not found'); continue; }
       // Run from the home folder so the tool's own installer cannot mistake this repo for a project to install into.
@@ -536,9 +563,56 @@ function doTools(manifest, env) {
       const script = path.join(dir, t.script).replace(/\\/g, '/');
       recordTool(t, run(bash ?? 'bash', [script, ...t.args], { cwd: HOME, env: t.env }));
       hardenHook(t);
+    } else if (t.type === 'npm-global') {
+      if (!env.npm && !OPTS.dryRun) { record('tools', t.id, 'failed', 'npm not found'); continue; }
+      // A fixed version, never @latest: a new one is reviewed first, then pinned in setup.json.
+      let r = run('npm', ['install', '-g', `${t.package}@${t.version}`]);
+      for (const cmd of t.after ?? []) {
+        if (!r.ok) break;
+        r = run(cmd[0], cmd.slice(1), { cwd: HOME, env: t.env });
+      }
+      if (r.ok) stripAllowedTools(t);
+      recordTool(t, r);
     } else {
       record('tools', t.id, 'failed', `unknown tool type ${t.type}`);
     }
+  }
+}
+
+// ───────────────────────────── MCP servers ─────────────────────────────
+
+// Claude Code keeps user-scoped MCP servers in .claude.json: in the config dir when
+// CLAUDE_CONFIG_DIR is set, else in the home folder.
+const CLAUDE_JSON = process.env.CLAUDE_CONFIG_DIR ? path.join(CLAUDE_DIR, '.claude.json') : path.join(HOME, '.claude.json');
+const userMcpServer = (name) => readJson(CLAUDE_JSON, {}).mcpServers?.[name] ?? null;
+
+/** What a server runs: a pinned npm package through npx (behind cmd /c on Windows, where npx is a .cmd). */
+function mcpCommand(s) {
+  const npx = ['npx', '-y', `${s.package}@${s.version}`, ...(s.args ?? [])];
+  return IS_WIN ? ['cmd', '/c', ...npx] : npx;
+}
+
+/** Whether the registered server runs exactly what setup.json says, with the same env. */
+function mcpMatches(s, have) {
+  if (!have) return false;
+  const ran = JSON.stringify([have.command, ...(have.args ?? [])]) === JSON.stringify(mcpCommand(s));
+  return ran && JSON.stringify(have.env ?? {}) === JSON.stringify(s.env ?? {});
+}
+
+function doMcp(manifest, env) {
+  const servers = manifest.mcpServers ?? [];
+  heading('MCP servers', `${servers.length} for your user, each on a pinned version (read before pinning, not scanned)`);
+  for (const s of servers) {
+    const have = userMcpServer(s.name);
+    const same = mcpMatches(s, have);
+    if (have && (same || !OPTS.force)) { record('mcp', s.name, 'present', same ? '' : 'differs from setup.json (--force replaces it)'); continue; }
+    if (!env.claude && !OPTS.dryRun) { record('mcp', s.name, 'failed', 'Claude Code CLI not found'); continue; }
+    if (have) {
+      const r = run('claude', ['mcp', 'remove', s.name, '--scope', 'user']);
+      if (!r.ok) { record('mcp', s.name, 'failed', 'could not remove the old entry'); continue; }
+    }
+    const envArgs = Object.entries(s.env ?? {}).flatMap(([k, v]) => ['-e', `${k}=${v}`]);
+    record('mcp', s.name, outcome(run('claude', ['mcp', 'add', '--scope', 'user', s.name, ...envArgs, '--', ...mcpCommand(s)])));
   }
 }
 
@@ -577,10 +651,20 @@ function doCheck(manifest, env) {
   heading('Tools');
   for (const t of manifest.tools) {
     line(tally(hasPath(t.detect)), t.id);
+    if (t.stripAllowedTools && allowedToolsLine(path.join(CLAUDE_DIR, t.stripAllowedTools))) {
+      tally(false);
+      log(`    ${sym.warn} ${c.yellow('its skill still pre-approves its commands (allowed-tools)')} ${c.dim('(run node install.mjs --only tools to fix it)')}`);
+    }
     if (t.hardenHook && plainHookCount(t.hardenHook.command)) {
       tally(false);
       log(`    ${sym.warn} ${c.yellow(`hook runs without ${t.hardenHook.prefix}`)} ${c.dim('(run node install.mjs --only tools to fix it)')}`);
     }
+  }
+
+  heading('MCP servers');
+  for (const s of manifest.mcpServers ?? []) {
+    const have = userMcpServer(s.name);
+    line(tally(Boolean(have)), s.name, have && !mcpMatches(s, have) ? 'differs from setup.json' : `${s.package}@${s.version}`);
   }
 
   const legacy = manifest.retired.filter((r) => hasSkill(r.name));
@@ -615,7 +699,7 @@ async function main() {
   if (!manifest) fail('cannot read setup.json next to install.mjs');
 
   const env = {
-    claude: which('claude'), git: which('git'), npx: which('npx'), uv: which('uv'),
+    claude: which('claude'), git: which('git'), npx: which('npx'), npm: which('npm'), uv: which('uv'),
     skillspector: which(manifest.guard.cli.command),
   };
 
@@ -637,6 +721,7 @@ async function main() {
     plugins: manifest.plugins.map((p) => p.id).join(', '),
     skills: `${skillCount} skills from ${manifest.skills.length} repos`,
     tools: manifest.tools.map((t) => t.id).join(', '),
+    mcp: (manifest.mcpServers ?? []).map((s) => `${s.name} (${s.package}@${s.version})`).join(', ') || 'none',
   };
   log('');
   for (const s of sections) log(`  ${c.accent(s.padEnd(9))} ${plan[s]}`);
@@ -653,6 +738,7 @@ async function main() {
   if (sections.includes('plugins')) await doPlugins(manifest, env);
   if (sections.includes('skills')) await doSkills(manifest, env);
   if (sections.includes('tools')) doTools(manifest, env);
+  if (sections.includes('mcp')) doMcp(manifest, env);
 
   const n = (st) => results.filter((r) => r.status === st).length;
   const failed = results.filter((r) => r.status === 'failed');
