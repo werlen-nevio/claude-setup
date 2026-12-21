@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="My Claude Code setup: 136 skills, 9 plugins, 5 agents, 6 hooks and 10 connectors, installable with one command" width="100%">
+  <img src="assets/banner.svg" alt="My Claude Code setup: 136 skills, 9 plugins, 5 agents, 6 hooks and 10 connectors, installable with one command. An amethyst night sky with a ringed planet and a small observatory." width="100%">
 </p>
 
 <p align="center">
-  <a href="#install"><img alt="Install: one command" src="https://img.shields.io/badge/install-one_command-E8875B?style=flat-square"></a>
-  <img alt="Windows, macOS, Linux" src="https://img.shields.io/badge/Windows_·_macOS_·_Linux-141417?style=flat-square">
-  <img alt="Node 18+" src="https://img.shields.io/badge/node-18%2B-141417?style=flat-square&logo=node.js&logoColor=8BD17C">
-  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-141417?style=flat-square"></a>
+  <a href="#install"><img alt="Install: one command" src="https://img.shields.io/badge/install-one_command-A85FF1?style=flat-square"></a>
+  <img alt="Windows, macOS, Linux" src="https://img.shields.io/badge/Windows_·_macOS_·_Linux-111418?style=flat-square">
+  <img alt="Node 18+" src="https://img.shields.io/badge/node-18%2B-111418?style=flat-square&logo=node.js&logoColor=1FC79C">
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-111418?style=flat-square"></a>
 </p>
 
 <p align="center">
@@ -145,7 +145,7 @@ Mods change Claude Code's own interface: a theme, rows above the prompt, slash c
 
 | | What it does | From |
 |---|---|---|
-| **sternwarte** · *mod, my own* | Black & Amethyst theme for the desktop app, after Bearded Theme Black & Amethyst: flat like the VS Code theme, or an animated amethyst night sky behind it with `/sternwarte szene`. Git and pull-request states keep the app's own colors. | [mods/sternwarte](mods/sternwarte) |
+| **sternwarte** · *mod, my own* | Black & Amethyst theme for the desktop app, after Bearded Theme Black & Amethyst: flat like the VS Code theme, or an animated amethyst night sky behind it with `/sternwarte szene`. Git and pull-request states keep the app's own colors. The images in this README use its palette. | [mods/sternwarte](mods/sternwarte) |
 | **hud** · *mod, my own* | An instrument row above the prompt: model and effort, context fill, the 5-hour and weekly limits with their reset, session cost and git branch. Flat bars turn amber at 60 % and red at 85 %. `/hud` hides it. | [mods/hud](mods/hud) |
 | **halo** · *mod* | A mood line above the prompt whose color and motion show what Claude is doing: idle, writing, thinking, running a tool, a failed tool, waiting for you. | [ersinkoc/claude-mods](https://github.com/ersinkoc/claude-mods) |
 | **questline** · *mod* | Task progress above the prompt: one segmented bar for the session's todos, the count and what is running now. | [ersinkoc/claude-mods](https://github.com/ersinkoc/claude-mods) |

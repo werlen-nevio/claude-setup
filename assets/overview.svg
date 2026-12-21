@@ -2,38 +2,52 @@
   <title id="title">How the setup fits together</title>
   <desc id="desc">install.mjs reads setup.json and installs settings, 9 plugins, 21 skills, 3 tools and an MCP server. Those bring along 5 subagents, 5 hooks, 21 slash commands and 3 MCP servers. The claude.ai login adds 10 connectors and 15 account skills. Credentials, history and memory are never part of the repo.</desc>
   <defs>
-    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
-      <circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity="0.05"/>
+    <pattern id="dots" width="260" height="200" patternUnits="userSpaceOnUse">
+      <circle cx="123.1" cy="99.2" r="0.5" fill="#DFE4EC" fill-opacity="0.28"/>
+      <circle cx="56.7" cy="107.9" r="0.6" fill="#DFE4EC" fill-opacity="0.15"/>
+      <circle cx="176" cy="147.7" r="0.6" fill="#D6B8FB" fill-opacity="0.22"/>
+      <circle cx="33.8" cy="171.7" r="0.5" fill="#D6B8FB" fill-opacity="0.16"/>
+      <circle cx="36.9" cy="8.7" r="1" fill="#DFE4EC" fill-opacity="0.11"/>
+      <circle cx="104.6" cy="158.8" r="0.8" fill="#DFE4EC" fill-opacity="0.17"/>
+      <circle cx="227.7" cy="17.5" r="0.6" fill="#DFE4EC" fill-opacity="0.08"/>
+      <circle cx="82" cy="163.6" r="0.8" fill="#DFE4EC" fill-opacity="0.22"/>
+      <circle cx="13.7" cy="133.9" r="1.2" fill="#DFE4EC" fill-opacity="0.29"/>
+      <circle cx="231.7" cy="64.9" r="1.2" fill="#DFE4EC" fill-opacity="0.14"/>
+      <circle cx="224.5" cy="102.5" r="1" fill="#DFE4EC" fill-opacity="0.09"/>
+      <circle cx="17.9" cy="18.5" r="1" fill="#DFE4EC" fill-opacity="0.22"/>
+      <circle cx="100.2" cy="129.1" r="0.7" fill="#D6B8FB" fill-opacity="0.17"/>
+      <circle cx="147.8" cy="99.2" r="1.1" fill="#D6B8FB" fill-opacity="0.29"/>
+      <circle cx="83.6" cy="13.2" r="0.5" fill="#DFE4EC" fill-opacity="0.10"/>
+      <circle cx="205.3" cy="154.3" r="0.8" fill="#DFE4EC" fill-opacity="0.11"/>
     </pattern>
     <clipPath id="frame"><rect width="1280" height="640" rx="22"/></clipPath>
     <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto">
-      <path d="M0 0 L8 4 L0 8 Z" fill="#4A4A55"/>
+      <path d="M0 0 L8 4 L0 8 Z" fill="#3A414B"/>
     </marker>
     <style>
       .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
       .mono { font-family: 'Cascadia Code', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
-      .box { fill: #141417; stroke: #26262C; }
-      .ttl { font-size: 17px; font-weight: 600; fill: #F4F1EC; }
+      .box { fill: #111418; stroke: #1F242B; }
+      .ttl { font-size: 17px; font-weight: 600; fill: #E6E9EE; }
       .cnt { font-size: 26px; font-weight: 700; }
-      .det { font-size: 12px; fill: #8B8A93; }
-      .col { font-size: 12px; fill: #77757F; letter-spacing: 1.6px; font-weight: 600; }
-      .wire { fill: none; stroke: #3A3A44; stroke-width: 1.5; }
+      .det { font-size: 12px; fill: #8D99A6; }
+      .col { font-size: 14px; fill: #85929E; font-weight: 500; }
+      .wire { fill: none; stroke: #2C323B; stroke-width: 1.5; }
     </style>
   </defs>
 
   <g clip-path="url(#frame)">
-    <rect width="1280" height="640" fill="#0C0C0E"/>
+    <rect width="1280" height="640" fill="#0C0F11"/>
     <rect width="1280" height="640" fill="url(#dots)"/>
   </g>
-  <rect x="0.5" y="0.5" width="1279" height="639" rx="21.5" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+  <rect x="0.5" y="0.5" width="1279" height="639" rx="21.5" fill="none" stroke="#A85FF1" stroke-opacity="0.22"/>
 
-  <text x="48" y="64" class="mono" font-size="13" fill="#E8875B" letter-spacing="2">HOW IT FITS TOGETHER</text>
-  <text x="46" y="106" class="sans" font-size="34" font-weight="700" fill="#F4F1EC" letter-spacing="-0.6">One manifest in, the whole setup out</text>
+  <text x="46" y="92" class="sans" font-size="34" font-weight="700" fill="#E6E9EE" letter-spacing="-0.6">One manifest in, the whole setup out</text>
 
   <!-- column labels -->
-  <text x="48" y="160" class="sans col">1 · SETUP.JSON → INSTALL.MJS</text>
-  <text x="470" y="160" class="sans col">2 · WHICH BRING ALONG</text>
-  <text x="892" y="160" class="sans col">3 · YOUR CLAUDE.AI LOGIN ADDS</text>
+  <text x="48" y="160" class="sans col">1. install.mjs reads setup.json and installs</text>
+  <text x="470" y="160" class="sans col">2. which bring along</text>
+  <text x="892" y="160" class="sans col">3. your claude.ai login adds</text>
 
   <!-- wires (drawn first so boxes sit on top) -->
   <path class="wire" d="M388 330 C430 330 428 438 468 438" marker-end="url(#arrow)"/>
@@ -45,34 +59,34 @@
   <!-- ───── column 1 ───── -->
   <g transform="translate(48 176)">
     <rect class="box" width="340" height="92" rx="14"/>
-    <circle cx="24" cy="29" r="4" fill="#E8875B"/>
+    <circle cx="24" cy="29" r="4" fill="#A85FF1"/>
     <text x="38" y="35" class="sans ttl">Settings</text>
-    <rect x="262" y="16" width="56" height="24" rx="12" fill="#E8875B" fill-opacity="0.12" stroke="#E8875B" stroke-opacity="0.4"/>
-    <text x="290" y="33" text-anchor="middle" class="mono" font-size="12" fill="#F2A27F">merge</text>
+    <rect x="262" y="16" width="56" height="24" rx="12" fill="#A85FF1" fill-opacity="0.12" stroke="#A85FF1" stroke-opacity="0.4"/>
+    <text x="290" y="33" text-anchor="middle" class="mono" font-size="12" fill="#C193F7">merge</text>
     <text x="24" y="62" class="mono det">model opus · effort xhigh · dark</text>
     <text x="24" y="80" class="mono det">backup of settings.json first</text>
   </g>
   <g transform="translate(48 284)">
     <rect class="box" width="340" height="92" rx="14"/>
-    <circle cx="24" cy="29" r="4" fill="#E8875B"/>
+    <circle cx="24" cy="29" r="4" fill="#A85FF1"/>
     <text x="38" y="35" class="sans ttl">Plugins</text>
-    <text x="318" y="40" text-anchor="end" class="sans cnt" fill="#E8875B">9</text>
+    <text x="318" y="40" text-anchor="end" class="sans cnt" fill="#A85FF1">9</text>
     <text x="24" y="62" class="mono det">logictrail · unslop · text-to-cad</text>
     <text x="24" y="80" class="mono det">bughunter · superpowers · 4 mods</text>
   </g>
   <g transform="translate(48 392)">
     <rect class="box" width="340" height="92" rx="14"/>
-    <circle cx="24" cy="29" r="4" fill="#E8875B"/>
+    <circle cx="24" cy="29" r="4" fill="#A85FF1"/>
     <text x="38" y="35" class="sans ttl">Skills</text>
-    <text x="318" y="40" text-anchor="end" class="sans cnt" fill="#E8875B">21</text>
+    <text x="318" y="40" text-anchor="end" class="sans cnt" fill="#A85FF1">21</text>
     <text x="24" y="62" class="mono det">via the skills CLI, from 10 repos</text>
     <text x="24" y="80" class="mono det">taste · hyperframes · logo-design …</text>
   </g>
   <g transform="translate(48 500)">
     <rect class="box" width="340" height="92" rx="14"/>
-    <circle cx="24" cy="29" r="4" fill="#E8875B"/>
+    <circle cx="24" cy="29" r="4" fill="#A85FF1"/>
     <text x="38" y="35" class="sans ttl">Tools</text>
-    <text x="318" y="40" text-anchor="end" class="sans cnt" fill="#E8875B">3</text>
+    <text x="318" y="40" text-anchor="end" class="sans cnt" fill="#A85FF1">3</text>
     <text x="24" y="62" class="mono det">impeccable · app-store-compliance</text>
     <text x="24" y="80" class="mono det">playwright-cli · pinned npm</text>
   </g>
@@ -80,33 +94,33 @@
   <!-- ───── column 2 ───── -->
   <g transform="translate(470 176)">
     <rect class="box" width="340" height="92" rx="14"/>
-    <circle cx="24" cy="29" r="4" fill="#7AA2F7"/>
+    <circle cx="24" cy="29" r="4" fill="#5B9FD4"/>
     <text x="38" y="35" class="sans ttl">Subagents</text>
-    <text x="318" y="40" text-anchor="end" class="sans cnt" fill="#7AA2F7">5</text>
+    <text x="318" y="40" text-anchor="end" class="sans cnt" fill="#5B9FD4">5</text>
     <text x="24" y="62" class="mono det">impeccable-finish-reviewer</text>
     <text x="24" y="80" class="mono det">-motion-reviewer · -documenter …</text>
   </g>
   <g transform="translate(470 284)">
     <rect class="box" width="340" height="92" rx="14"/>
-    <circle cx="24" cy="29" r="4" fill="#7AA2F7"/>
+    <circle cx="24" cy="29" r="4" fill="#5B9FD4"/>
     <text x="38" y="35" class="sans ttl">Hooks</text>
-    <text x="318" y="40" text-anchor="end" class="sans cnt" fill="#7AA2F7">5</text>
+    <text x="318" y="40" text-anchor="end" class="sans cnt" fill="#5B9FD4">5</text>
     <text x="24" y="62" class="mono det">design detector · store guard</text>
     <text x="24" y="80" class="mono det">superpowers at session start</text>
   </g>
   <g transform="translate(470 392)">
     <rect class="box" width="340" height="92" rx="14"/>
-    <circle cx="24" cy="29" r="4" fill="#7AA2F7"/>
+    <circle cx="24" cy="29" r="4" fill="#5B9FD4"/>
     <text x="38" y="35" class="sans ttl">Slash commands</text>
-    <text x="318" y="40" text-anchor="end" class="sans cnt" fill="#7AA2F7">21</text>
+    <text x="318" y="40" text-anchor="end" class="sans cnt" fill="#5B9FD4">21</text>
     <text x="24" y="62" class="mono det">/app-store-audit · /recon · /hunt</text>
     <text x="24" y="80" class="mono det">/validate · /report · /autopilot …</text>
   </g>
   <g transform="translate(470 500)">
     <rect class="box" width="340" height="92" rx="14"/>
-    <circle cx="24" cy="29" r="4" fill="#7AA2F7"/>
+    <circle cx="24" cy="29" r="4" fill="#5B9FD4"/>
     <text x="38" y="35" class="sans ttl">MCP servers</text>
-    <text x="318" y="40" text-anchor="end" class="sans cnt" fill="#7AA2F7">3</text>
+    <text x="318" y="40" text-anchor="end" class="sans cnt" fill="#5B9FD4">3</text>
     <text x="24" y="62" class="mono det">cad · hackerone · from plugins</text>
     <text x="24" y="80" class="mono det">chrome-devtools · pinned, no telemetry</text>
   </g>
@@ -114,31 +128,31 @@
   <!-- ───── column 3 ───── -->
   <g transform="translate(892 176)">
     <rect class="box" width="340" height="92" rx="14"/>
-    <circle cx="24" cy="29" r="4" fill="#8BD17C"/>
+    <circle cx="24" cy="29" r="4" fill="#1FC79C"/>
     <text x="38" y="35" class="sans ttl">Connectors</text>
-    <text x="318" y="40" text-anchor="end" class="sans cnt" fill="#8BD17C">10</text>
+    <text x="318" y="40" text-anchor="end" class="sans cnt" fill="#1FC79C">10</text>
     <text x="24" y="62" class="mono det">Gmail · Calendar · Drive · Notion</text>
     <text x="24" y="80" class="mono det">Atlassian · Asana · Context7 …</text>
   </g>
   <g transform="translate(892 284)">
     <rect class="box" width="340" height="92" rx="14"/>
-    <circle cx="24" cy="29" r="4" fill="#8BD17C"/>
+    <circle cx="24" cy="29" r="4" fill="#1FC79C"/>
     <text x="38" y="35" class="sans ttl">Account skills</text>
-    <text x="318" y="40" text-anchor="end" class="sans cnt" fill="#8BD17C">15</text>
+    <text x="318" y="40" text-anchor="end" class="sans cnt" fill="#1FC79C">15</text>
     <text x="24" y="62" class="mono det">docx · pdf · pptx · xlsx · docs</text>
     <text x="24" y="80" class="mono det">skill-creator · deep-research …</text>
   </g>
   <g transform="translate(892 392)">
-    <rect width="340" height="92" rx="14" fill="none" stroke="#3A3A44" stroke-dasharray="5 5"/>
-    <circle cx="24" cy="29" r="4" fill="none" stroke="#B794F6" stroke-width="1.5"/>
+    <rect width="340" height="92" rx="14" fill="none" stroke="#2C323B" stroke-dasharray="5 5"/>
+    <circle cx="24" cy="29" r="4" fill="none" stroke="#C193F7" stroke-width="1.5"/>
     <text x="38" y="35" class="sans ttl">Optional MCP</text>
-    <text x="318" y="35" text-anchor="end" class="mono" font-size="12" fill="#B794F6">opt-in</text>
+    <text x="318" y="35" text-anchor="end" class="mono" font-size="12" fill="#C193F7">opt-in</text>
     <text x="24" y="62" class="mono det">rigby2d · 2D skeletal animation</text>
     <text x="24" y="80" class="mono det">set up by hand: docs/MCP.md</text>
   </g>
   <g transform="translate(892 500)">
-    <rect width="340" height="92" rx="14" fill="#F06A6A" fill-opacity="0.05" stroke="#F06A6A" stroke-opacity="0.35"/>
-    <g transform="translate(24 28)" fill="none" stroke="#F06A6A" stroke-width="1.6" stroke-linecap="round">
+    <rect width="340" height="92" rx="14" fill="#E35535" fill-opacity="0.05" stroke="#E35535" stroke-opacity="0.35"/>
+    <g transform="translate(24 28)" fill="none" stroke="#E35535" stroke-width="1.6" stroke-linecap="round">
       <rect x="-5" y="-2" width="10" height="8" rx="1.5"/>
       <path d="M-3 -2 V-4.5 A3 3 0 0 1 3 -4.5 V-2"/>
     </g>
