@@ -2,7 +2,8 @@
   "env": {
     "IMPECCABLE_NO_TELEMETRY": "1",
     "HYPERFRAMES_NO_TELEMETRY": "1",
-    "CAD_TELEMETRY": "0"
+    "CAD_TELEMETRY": "0",
+    "SUPERPOWERS_DISABLE_TELEMETRY": "1"
   },
   "model": "opus",
   "effortLevel": "xhigh",

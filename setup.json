@@ -1,5 +1,5 @@
 {
-  "$comment": "Single source of truth for this setup. install.mjs installs everything listed here, the guard first; scripts/snapshot.mjs compares it with the machine you run it on. A plugin whose marketplace starts with ./ is one of my own mods in this repo: install.mjs copies it to ~/.claude/<marketplaceName> and installs it from there.",
+  "$comment": "Single source of truth for this setup. install.mjs installs everything listed here, the guard first; scripts/snapshot.mjs compares it with the machine you run it on. A plugin whose marketplace starts with ./ is one of my own mods in this repo: install.mjs copies it to ~/.claude/<marketplaceName> and installs it from there. npm tools and MCP servers are pinned to the version that was reviewed.",
   "name": "claude-setup",
   "repo": "werlen-nevio/claude-setup",
   "settings": "config/settings.json",
@@ -104,6 +104,14 @@
       "own": true,
       "url": "https://github.com/werlen-nevio/claude-setup/tree/main/mods/hud",
       "summary": "An instrument row above the prompt: model and effort, context fill, 5-hour and weekly limits with their reset, session cost and git branch. Flat bars turn amber at 60 % and red at 85 %. /hud hides it."
+    },
+    {
+      "id": "superpowers",
+      "marketplace": "anthropics/claude-plugins-official",
+      "marketplaceName": "claude-plugins-official",
+      "category": "process",
+      "url": "https://github.com/obra/superpowers",
+      "summary": "A development process for the agent: brainstorm and agree on a design, write a plan, test first, debug systematically, verify before calling it done, finish the branch. 15 skills and a SessionStart hook that puts them first in every session. Its brainstorm preview's telemetry is off (SUPERPOWERS_DISABLE_TELEMETRY in config/settings.json)."
     }
   ],
 
@@ -209,6 +217,38 @@
         "commands": ["/app-store-audit"],
         "hooks": ["PreToolUse (Bash|PowerShell): block store submits with critical rejection risks"]
       }
+    },
+    {
+      "id": "playwright-cli",
+      "type": "npm-global",
+      "package": "@playwright/cli",
+      "version": "0.1.27",
+      "after": [["playwright-cli", "install", "--skills", "--global"]],
+      "stripAllowedTools": "skills/playwright-cli/SKILL.md",
+      "env": { "NO_UPDATE_NOTIFIER": "1" },
+      "category": "testing",
+      "detect": "skills/playwright-cli/SKILL.md",
+      "url": "https://github.com/microsoft/playwright-cli",
+      "summary": "Microsoft's Playwright CLI for coding agents: open a page, click through a flow, fill forms, take screenshots and snapshots, record end-to-end tests. Uses the installed Chrome headless with a fresh in-memory profile. Pinned; the skill goes to ~/.claude/skills and its allowed-tools line is removed, so run-code and npx playwright ask first.",
+      "brings": {
+        "skills": ["playwright-cli"]
+      }
+    }
+  ],
+
+  "mcpServers": [
+    {
+      "name": "chrome-devtools",
+      "package": "chrome-devtools-mcp",
+      "version": "1.17.0",
+      "args": ["--no-usage-statistics", "--no-performance-crux", "--isolated"],
+      "env": {
+        "CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS": "1",
+        "CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS": "1"
+      },
+      "category": "testing",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "summary": "Chrome DevTools for the agent: console, network, performance traces with insights, Lighthouse audits, memory snapshots, screenshots. Registered directly and pinned instead of through the marketplace plugin (stuck on 1.11.0, whose upload_file could read local files); no usage statistics, no CrUX lookups, no update checks, a throwaway Chrome profile."
     }
   ],
 
