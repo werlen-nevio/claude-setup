@@ -1,8 +1,41 @@
 {
-  "$comment": "Single source of truth for this setup. install.mjs installs everything listed here; scripts/snapshot.mjs compares it with the machine you run it on.",
+  "$comment": "Single source of truth for this setup. install.mjs installs everything listed here, the guard first; scripts/snapshot.mjs compares it with the machine you run it on. A plugin whose marketplace starts with ./ is one of my own mods in this repo: install.mjs copies it to ~/.claude/<marketplaceName> and installs it from there. npm tools and MCP servers are pinned to the version that was reviewed.",
   "name": "claude-setup",
   "repo": "werlen-nevio/claude-setup",
   "settings": "config/settings.json",
+
+  "guard": {
+    "$comment": "Installed before everything else, so every plugin and skill below is scanned before it lands (install.mjs --no-scan turns that off).",
+    "cli": {
+      "id": "skillspector",
+      "type": "uv-tool",
+      "package": "git+https://github.com/NVIDIA/SkillSpector.git",
+      "python": "3.13",
+      "command": "skillspector",
+      "category": "security",
+      "url": "https://github.com/NVIDIA/SkillSpector",
+      "summary": "NVIDIA's security scanner for agent skills: 71 static patterns (prompt injection, exfiltration, supply chain, MCP tool poisoning …), YARA, AST and taint analysis, and a 0–100 risk score."
+    },
+    "skills": [
+      {
+        "source": "NVIDIA/SkillSpector",
+        "category": "security",
+        "skills": ["skill-inspector"],
+        "summary": "Reviews a skill before it is installed: SkillSpector scan plus a source-aware read of every flagged line, ending in APPROVE, CAUTION or REJECT."
+      }
+    ],
+    "hooks": [
+      {
+        "id": "skillspector-gate",
+        "file": "hooks/skillspector-gate.mjs",
+        "event": "PreToolUse",
+        "matcher": "Bash|PowerShell",
+        "timeout": 900,
+        "statusMessage": "SkillSpector: checking skill install",
+        "summary": "Scans what npx skills add, claude plugin install or a clone/copy into ~/.claude/skills would install, and asks before anything that is not a clean SAFE scan."
+      }
+    ]
+  },
 
   "plugins": [
     {
@@ -37,6 +70,48 @@
       "category": "security",
       "url": "https://github.com/elementalsouls/Claude-BugHunter",
       "summary": "85 bug-bounty and red-team skills, 16 slash commands (/recon, /hunt, /validate, /report …) and an optional HackerOne MCP. For authorized testing only."
+    },
+    {
+      "id": "halo",
+      "marketplace": "ersinkoc/claude-mods",
+      "marketplaceName": "kozmos",
+      "category": "interface",
+      "url": "https://github.com/ersinkoc/claude-mods",
+      "summary": "KOZMOS mod: a one-row mood line above the prompt whose color and motion show what Claude is doing: idle, writing, thinking, running a tool, a failed tool, waiting for you. /halo toggles it."
+    },
+    {
+      "id": "questline",
+      "marketplace": "ersinkoc/claude-mods",
+      "marketplaceName": "kozmos",
+      "category": "interface",
+      "url": "https://github.com/ersinkoc/claude-mods",
+      "summary": "KOZMOS mod: task progress above the prompt. One segmented bar for the session's todos, the count, what is running now and for how long. /questline toggles it."
+    },
+    {
+      "id": "sternwarte",
+      "marketplace": "./mods",
+      "marketplaceName": "local-mods",
+      "category": "interface",
+      "own": true,
+      "url": "https://github.com/werlen-nevio/claude-setup/tree/main/mods/sternwarte",
+      "summary": "Black & Amethyst theme for the Claude desktop app, after Bearded Theme Black & Amethyst: flat like the VS Code theme, or an amethyst night sky behind it (/sternwarte szene). Git and pull-request states keep the app's own colors."
+    },
+    {
+      "id": "hud",
+      "marketplace": "./mods",
+      "marketplaceName": "local-mods",
+      "category": "interface",
+      "own": true,
+      "url": "https://github.com/werlen-nevio/claude-setup/tree/main/mods/hud",
+      "summary": "An instrument row above the prompt: model and effort, context fill, 5-hour and weekly limits with their reset, session cost and git branch. Flat bars turn amber at 60 % and red at 85 %. /hud hides it."
+    },
+    {
+      "id": "superpowers",
+      "marketplace": "anthropics/claude-plugins-official",
+      "marketplaceName": "claude-plugins-official",
+      "category": "process",
+      "url": "https://github.com/obra/superpowers",
+      "summary": "A development process for the agent: brainstorm and agree on a design, write a plan, test first, debug systematically, verify before calling it done, finish the branch. 15 skills and a SessionStart hook that puts them first in every session. Its brainstorm preview's telemetry is off (SUPERPOWERS_DISABLE_TELEMETRY in config/settings.json)."
     }
   ],
 
@@ -110,6 +185,9 @@
       "package": "impeccable",
       "args": ["install", "-y", "--providers=claude", "--scope=global"],
       "cwd": "~",
+      "env": {
+        "IMPECCABLE_NO_TELEMETRY": "1"
+      },
       "category": "design",
       "detect": "skills/impeccable/SKILL.md",
       "url": "https://github.com/pbakaus/impeccable",
@@ -126,6 +204,11 @@
       "dir": "~/repositories/app-store-compliance",
       "script": "scripts/install.sh",
       "args": [],
+      "hardenHook": {
+        "command": "bash ~/.claude/hooks/app-store-compliance-guard.sh",
+        "prefix": "PYTHONSAFEPATH=1",
+        "why": "The guard runs python3 -c before every Bash/PowerShell command; without the prefix a json.py in the folder Claude works in would run first."
+      },
       "category": "shipping",
       "detect": "skills/app-store-compliance/SKILL.md",
       "url": "https://github.com/mjmirza/app-store-compliance",
@@ -134,6 +217,38 @@
         "commands": ["/app-store-audit"],
         "hooks": ["PreToolUse (Bash|PowerShell): block store submits with critical rejection risks"]
       }
+    },
+    {
+      "id": "playwright-cli",
+      "type": "npm-global",
+      "package": "@playwright/cli",
+      "version": "0.1.27",
+      "after": [["playwright-cli", "install", "--skills", "--global"]],
+      "stripAllowedTools": "skills/playwright-cli/SKILL.md",
+      "env": { "NO_UPDATE_NOTIFIER": "1" },
+      "category": "testing",
+      "detect": "skills/playwright-cli/SKILL.md",
+      "url": "https://github.com/microsoft/playwright-cli",
+      "summary": "Microsoft's Playwright CLI for coding agents: open a page, click through a flow, fill forms, take screenshots and snapshots, record end-to-end tests. Uses the installed Chrome headless with a fresh in-memory profile. Pinned; the skill goes to ~/.claude/skills and its allowed-tools line is removed, so run-code and npx playwright ask first.",
+      "brings": {
+        "skills": ["playwright-cli"]
+      }
+    }
+  ],
+
+  "mcpServers": [
+    {
+      "name": "chrome-devtools",
+      "package": "chrome-devtools-mcp",
+      "version": "1.17.0",
+      "args": ["--no-usage-statistics", "--no-performance-crux", "--isolated"],
+      "env": {
+        "CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS": "1",
+        "CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS": "1"
+      },
+      "category": "testing",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "summary": "Chrome DevTools for the agent: console, network, performance traces with insights, Lighthouse audits, memory snapshots, screenshots. Registered directly and pinned instead of through the marketplace plugin (stuck on 1.11.0, whose upload_file could read local files); no usage statistics, no CrUX lookups, no update checks, a throwaway Chrome profile."
     }
   ],
 

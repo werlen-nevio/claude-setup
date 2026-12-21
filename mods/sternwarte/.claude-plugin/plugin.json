@@ -1,0 +1,8 @@
+{
+  "name": "sternwarte",
+  "version": "0.3.1",
+  "description": "Sternwarte: Black-&-Amethyst-Theme für die Claude Desktop App, angelehnt an das Bearded Theme Black & Amethyst. Standard ist ein flacher Look wie in VS Code; /sternwarte szene legt einen Amethyst-Sternenhimmel dahinter. Git- und PR-Status behalten die Originalfarben der App.",
+  "author": {
+    "name": "werlen-nevio"
+  }
+}

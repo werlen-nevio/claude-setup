@@ -1,0 +1,25 @@
+{
+  "name": "local-mods",
+  "owner": {
+    "name": "werlen-nevio"
+  },
+  "metadata": {
+    "description": "Eigene Claude-Code-Mods, lokal gepflegt."
+  },
+  "plugins": [
+    {
+      "name": "sternwarte",
+      "source": "./sternwarte",
+      "description": "Black-&-Amethyst-Theme: flach wie VS Code oder mit Sternenhimmel (/sternwarte szene); Git-Status in Originalfarben.",
+      "version": "0.3.1",
+      "category": "theme"
+    },
+    {
+      "name": "hud",
+      "source": "./hud",
+      "description": "HUD: Instrumentenleiste über dem Prompt in Black & Amethyst mit Modell, Context, 5h- und Wochenlimit, Kosten und Git. /hud blendet sie ein und aus.",
+      "version": "0.2.0",
+      "category": "band"
+    }
+  ]
+}

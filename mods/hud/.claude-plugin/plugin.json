@@ -1,0 +1,9 @@
+{
+  "name": "hud",
+  "version": "0.2.0",
+  "description": "HUD: eine feste Instrumentenleiste direkt über dem Prompt, in Black & Amethyst. Modell und Effort, Context-Füllung, 5h- und Wochenlimit mit Reset-Countdown, Session-Kosten und Git-Branch mit Änderungen; flache Balken, ab 60 % Amber, ab 85 % Rot. /hud blendet sie aus und ein.",
+  "author": {
+    "name": "werlen-nevio"
+  },
+  "types": "./types/index.d.ts"
+}

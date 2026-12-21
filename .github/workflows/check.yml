@@ -22,9 +22,15 @@ jobs:
           node -e '
             const m = require("./setup.json");
             const repo = /^[\w.-]+\/[\w.-]+$/;
+            const fs = require("fs");
+            // My own mods live in this repo: "./mods" holds the plugin folder and its marketplace entry.
+            const ownMod = p => p.marketplace.startsWith("./")
+              && fs.existsSync(`${p.marketplace}/${p.id}/.claude-plugin/plugin.json`)
+              && require(`${p.marketplace}/.claude-plugin/marketplace.json`).plugins.some(x => x.name === p.id);
             const bad = [
-              ...m.plugins.filter(p => !repo.test(p.marketplace)).map(p => p.id),
-              ...m.skills.filter(s => !repo.test(s.source)).map(s => s.source),
+              ...m.plugins.filter(p => !repo.test(p.marketplace) && !ownMod(p)).map(p => p.id),
+              ...[...m.skills, ...m.guard.skills].filter(s => !repo.test(s.source)).map(s => s.source),
+              ...m.guard.hooks.filter(h => !require("fs").existsSync(h.file)).map(h => h.file),
             ];
             if (bad.length) { console.error("bad sources:", bad); process.exit(1); }
             console.log(`${m.plugins.length} plugins, ${m.skills.reduce((n,s)=>n+s.skills.length,0)} skills, ${m.tools.length} tools`);
@@ -35,6 +41,7 @@ jobs:
         run: |
           node --check install.mjs
           node --check scripts/snapshot.mjs
+          node --check hooks/skillspector-gate.mjs
           bash -n install.sh
 
       - name: Dry run on a clean config dir
@@ -42,6 +49,18 @@ jobs:
         env:
           CLAUDE_CONFIG_DIR: ${{ runner.temp }}/claude
         run: node install.mjs --dry-run --yes
+
+      - name: SkillSpector gate passes other commands and asks on unscannable installs
+        shell: bash
+        run: |
+          out=$(echo '{"tool_name":"Bash","tool_input":{"command":"ls -la ~/.claude/skills"}}' | node hooks/skillspector-gate.mjs)
+          [ -z "$out" ] || { echo "gate reacted to a plain ls: $out"; exit 1; }
+          out=$(echo '{"tool_name":"Bash","tool_input":{"command":"claude plugin install --help"}}' | node hooks/skillspector-gate.mjs)
+          [ -z "$out" ] || { echo "gate reacted to --help: $out"; exit 1; }
+          out=$(echo '{"tool_name":"Bash","tool_input":{"command":"claude plugin install nothing@nowhere"}}' | node hooks/skillspector-gate.mjs)
+          echo "$out" | grep -q '"permissionDecision":"ask"' || { echo "gate did not ask: $out"; exit 1; }
+          out=$(echo '{"tool_name":"Bash","tool_input":{"command":"for n in a b; do cp -r ~/.claude/skills/$n /tmp/$n; cp -r ./x/$n ~/.claude/skills/$n; done"}}' | node hooks/skillspector-gate.mjs)
+          echo "$out" | grep -q 'holds a variable' || { echo "gate did not refuse a variable source: $out"; exit 1; }
 
       - name: No personal data or secrets in the repo
         shell: bash

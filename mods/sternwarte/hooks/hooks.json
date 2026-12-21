@@ -1,0 +1,1 @@
+{ "description": "Sternwarte theme: $.theme.set at session.start (colors, scene backdrop, sound, message style), a Backdrop drawing for desktop and mobile, and /sternwarte", "modules": ["./register.tsx"] }

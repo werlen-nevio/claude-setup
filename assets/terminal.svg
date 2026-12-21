@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="837" viewBox="0 0 1280 837" role="img" aria-labelledby="title desc">
   <title id="title">A fresh install, condensed</title>
-  <desc id="desc">Running the one-line installer in PowerShell: it clones the repo, shows the plan, then installs 4 plugins, 21 skills and 2 tools. Done: 28 installed, 0 failed.</desc>
+  <desc id="desc">Running the one-line installer in PowerShell: it clones the repo, shows the plan, then installs 9 plugins, 21 skills, 3 tools and an MCP server. Done: 35 installed, 0 failed.</desc>
   <defs>
     <clipPath id="frame"><rect x="20" y="20" width="1240" height="797" rx="16"/></clipPath>
     <style>
@@ -8,84 +8,86 @@
     </style>
   </defs>
   <g clip-path="url(#frame)">
-    <rect x="20" y="20" width="1240" height="797" fill="#111114"/>
-    <rect x="20" y="20" width="1240" height="36" fill="#1B1B1F"/>
-    <line x1="20" y1="56" x2="1260" y2="56" stroke="#2A2A30"/>
+    <rect x="20" y="20" width="1240" height="797" fill="#0E1114"/>
+    <rect x="20" y="20" width="1240" height="36" fill="#161A1F"/>
+    <line x1="20" y1="56" x2="1260" y2="56" stroke="#232830"/>
   </g>
-  <rect x="20.5" y="20.5" width="1239" height="796" rx="15.5" fill="none" stroke="#2A2A30"/>
-  <circle cx="42" cy="38" r="5.5" fill="#3A3A42"/>
-  <circle cx="60" cy="38" r="5.5" fill="#3A3A42"/>
-  <circle cx="78" cy="38" r="5.5" fill="#3A3A42"/>
-  <text x="640" y="43" text-anchor="middle" class="mono" font-size="12" fill="#6B6A73">Windows PowerShell — a fresh machine</text>
+  <rect x="20.5" y="20.5" width="1239" height="796" rx="15.5" fill="none" stroke="#232830"/>
+  <circle cx="42" cy="38" r="5.5" fill="#2C323B"/>
+  <circle cx="60" cy="38" r="5.5" fill="#2C323B"/>
+  <circle cx="78" cy="38" r="5.5" fill="#2C323B"/>
+  <text x="640" y="43" text-anchor="middle" class="mono" font-size="12" fill="#6E7A86">Windows PowerShell on a fresh machine</text>
   <g transform="translate(20 20)" class="mono" font-size="13.5">
-    <text x="32.0" y="74" fill="#7AA2F7">PS C:\Users\you&gt;</text>
-    <text x="169.7" y="74" fill="#F4F1EC">irm https://raw.githubusercontent.com/werlen-nevio/claude-setup/main/install.ps1 | iex</text>
-    <text x="48.2" y="95" fill="#6B6A73">cloning into C:\Users\you\claude-setup</text>
-    <text x="48.2" y="137" fill="#E8875B" font-weight="700">claude-setup</text>
-    <text x="161.6" y="137" fill="#6B6A73">·</text>
-    <text x="185.9" y="137" fill="#6B6A73">werlen-nevio/claude-setup</text>
-    <text x="48.2" y="158" fill="#6B6A73">config dir</text>
-    <text x="145.4" y="158" fill="#C9C6CF">~\.claude</text>
-    <text x="48.2" y="179" fill="#6B6A73">tools</text>
-    <text x="145.4" y="179" fill="#C9C6CF">claude</text>
-    <text x="202.1" y="179" fill="#8BD17C">✔</text>
-    <text x="234.5" y="179" fill="#C9C6CF">git</text>
-    <text x="266.9" y="179" fill="#8BD17C">✔</text>
-    <text x="299.3" y="179" fill="#C9C6CF">npx</text>
-    <text x="331.7" y="179" fill="#8BD17C">✔</text>
-    <text x="48.2" y="221" fill="#E8875B">settings</text>
-    <text x="129.2" y="221" fill="#C9C6CF">model, effort, theme &amp; co. merged into settings.json (backup first)</text>
-    <text x="48.2" y="242" fill="#E8875B">plugins</text>
-    <text x="129.2" y="242" fill="#C9C6CF">logictrail, unslop, text-to-cad, claude-bughunter</text>
-    <text x="48.2" y="263" fill="#E8875B">skills</text>
-    <text x="129.2" y="263" fill="#C9C6CF">21 skills from 10 repos</text>
-    <text x="48.2" y="284" fill="#E8875B">tools</text>
-    <text x="129.2" y="284" fill="#C9C6CF">impeccable, app-store-compliance</text>
-    <text x="48.2" y="326" fill="#C9C6CF">Install now?</text>
-    <text x="153.5" y="326" fill="#6B6A73">[Y/n]</text>
-    <text x="202.1" y="326" fill="#F4F1EC">y</text>
-    <rect x="32" y="356" width="3.5" height="15" rx="1" fill="#E8875B"/>
-    <text x="40.1" y="368" fill="#F4F1EC" font-weight="700">Plugins</text>
-    <text x="104.9" y="368" fill="#6B6A73">4 from their GitHub marketplaces</text>
-    <text x="64.4" y="389" fill="#6B6A73">$ claude plugin marketplace add werlen-nevio/LogicTrail</text>
-    <text x="64.4" y="410" fill="#6B6A73">$ claude plugin install logictrail@logictrail --scope user</text>
-    <text x="48.2" y="431" fill="#E8875B">+</text>
-    <text x="64.4" y="431" fill="#C9C6CF">logictrail</text>
-    <text x="315.5" y="431" fill="#8BD17C">installed</text>
-    <text x="48.2" y="452" fill="#E8875B">+</text>
-    <text x="64.4" y="452" fill="#C9C6CF">unslop</text>
-    <text x="315.5" y="452" fill="#8BD17C">installed</text>
-    <text x="48.2" y="473" fill="#E8875B">+</text>
-    <text x="64.4" y="473" fill="#C9C6CF">text-to-cad</text>
-    <text x="315.5" y="473" fill="#8BD17C">installed</text>
-    <text x="48.2" y="494" fill="#E8875B">+</text>
-    <text x="64.4" y="494" fill="#C9C6CF">claude-bughunter</text>
-    <text x="315.5" y="494" fill="#8BD17C">installed</text>
-    <rect x="32" y="524" width="3.5" height="15" rx="1" fill="#E8875B"/>
-    <text x="40.1" y="536" fill="#F4F1EC" font-weight="700">Skills</text>
-    <text x="96.8" y="536" fill="#6B6A73">21 from 10 repos via the skills CLI</text>
-    <text x="64.4" y="557" fill="#6B6A73">$ npx -y skills@latest add heygen-com/hyperframes -g -y -a claude-code -s hyperframes …</text>
-    <text x="48.2" y="578" fill="#E8875B">+</text>
-    <text x="64.4" y="578" fill="#C9C6CF">hyperframes</text>
-    <text x="315.5" y="578" fill="#8BD17C">installed</text>
-    <text x="48.2" y="599" fill="#E8875B">+</text>
-    <text x="64.4" y="599" fill="#C9C6CF">media-use</text>
-    <text x="315.5" y="599" fill="#8BD17C">installed</text>
-    <text x="64.4" y="620" fill="#6B6A73">⋮</text>
-    <rect x="32" y="650" width="3.5" height="15" rx="1" fill="#E8875B"/>
-    <text x="40.1" y="662" fill="#F4F1EC" font-weight="700">Tools</text>
-    <text x="88.7" y="662" fill="#6B6A73">with their own installers (skills + agents + hooks)</text>
-    <text x="48.2" y="683" fill="#E8875B">+</text>
-    <text x="64.4" y="683" fill="#C9C6CF">impeccable</text>
-    <text x="315.5" y="683" fill="#8BD17C">installed</text>
-    <text x="48.2" y="704" fill="#E8875B">+</text>
-    <text x="64.4" y="704" fill="#C9C6CF">app-store-compliance</text>
-    <text x="315.5" y="704" fill="#8BD17C">installed</text>
-    <text x="48.2" y="746" fill="#F4F1EC" font-weight="700">Done.</text>
-    <text x="104.9" y="746" fill="#8BD17C">28 installed</text>
-    <text x="210.2" y="746" fill="#6B6A73">·</text>
-    <text x="226.4" y="746" fill="#6B6A73">0 already there</text>
-    <text x="356.0" y="746" fill="#6B6A73">·</text>
-    <text x="372.2" y="746" fill="#6B6A73">0 failed</text>
+    <text x="32.0" y="74" fill="#5B9FD4">PS C:\Users\you&gt;</text>
+    <text x="169.7" y="74" fill="#E6E9EE">irm https://raw.githubusercontent.com/werlen-nevio/claude-setup/main/install.ps1 | iex</text>
+    <text x="48.2" y="95" fill="#6E7A86">cloning into C:\Users\you\claude-setup</text>
+    <text x="48.2" y="137" fill="#A85FF1" font-weight="700">claude-setup</text>
+    <text x="161.6" y="137" fill="#6E7A86">·</text>
+    <text x="185.9" y="137" fill="#6E7A86">werlen-nevio/claude-setup</text>
+    <text x="48.2" y="158" fill="#6E7A86">config dir</text>
+    <text x="145.4" y="158" fill="#C8D0D9">~\.claude</text>
+    <text x="48.2" y="179" fill="#6E7A86">tools</text>
+    <text x="145.4" y="179" fill="#C8D0D9">claude</text>
+    <text x="202.1" y="179" fill="#1FC79C">✔</text>
+    <text x="234.5" y="179" fill="#C8D0D9">git</text>
+    <text x="266.9" y="179" fill="#1FC79C">✔</text>
+    <text x="299.3" y="179" fill="#C8D0D9">npx</text>
+    <text x="331.7" y="179" fill="#1FC79C">✔</text>
+    <text x="48.2" y="221" fill="#A85FF1">settings</text>
+    <text x="129.2" y="221" fill="#C8D0D9">model, effort, theme &amp; co. merged into settings.json (backup first)</text>
+    <text x="48.2" y="242" fill="#A85FF1">plugins</text>
+    <text x="129.2" y="242" fill="#C8D0D9">logictrail, unslop, text-to-cad, claude-bughunter, halo, questline, sternwarte, hud, superpowers</text>
+    <text x="48.2" y="263" fill="#A85FF1">skills</text>
+    <text x="129.2" y="263" fill="#C8D0D9">21 skills from 10 repos</text>
+    <text x="48.2" y="284" fill="#A85FF1">tools</text>
+    <text x="129.2" y="284" fill="#C8D0D9">impeccable, app-store-compliance, playwright-cli</text>
+    <text x="48.2" y="305" fill="#A85FF1">mcp</text>
+    <text x="129.2" y="305" fill="#C8D0D9">chrome-devtools (chrome-devtools-mcp@1.17.0)</text>
+    <text x="48.2" y="326" fill="#C8D0D9">Install now?</text>
+    <text x="153.5" y="326" fill="#6E7A86">[Y/n]</text>
+    <text x="202.1" y="326" fill="#E6E9EE">y</text>
+    <rect x="32" y="356" width="3.5" height="15" rx="1" fill="#A85FF1"/>
+    <text x="40.1" y="368" fill="#E6E9EE" font-weight="700">Plugins</text>
+    <text x="104.9" y="368" fill="#6E7A86">7 from their GitHub marketplaces, 2 of my own from this repo</text>
+    <text x="64.4" y="389" fill="#6E7A86">$ claude plugin marketplace add werlen-nevio/LogicTrail</text>
+    <text x="64.4" y="410" fill="#6E7A86">$ claude plugin install logictrail@logictrail --scope user</text>
+    <text x="48.2" y="431" fill="#A85FF1">+</text>
+    <text x="64.4" y="431" fill="#C8D0D9">logictrail</text>
+    <text x="315.5" y="431" fill="#1FC79C">installed</text>
+    <text x="48.2" y="452" fill="#A85FF1">+</text>
+    <text x="64.4" y="452" fill="#C8D0D9">unslop</text>
+    <text x="315.5" y="452" fill="#1FC79C">installed</text>
+    <text x="48.2" y="473" fill="#A85FF1">+</text>
+    <text x="64.4" y="473" fill="#C8D0D9">text-to-cad</text>
+    <text x="315.5" y="473" fill="#1FC79C">installed</text>
+    <text x="48.2" y="494" fill="#A85FF1">+</text>
+    <text x="64.4" y="494" fill="#C8D0D9">claude-bughunter</text>
+    <text x="315.5" y="494" fill="#1FC79C">installed</text>
+    <rect x="32" y="524" width="3.5" height="15" rx="1" fill="#A85FF1"/>
+    <text x="40.1" y="536" fill="#E6E9EE" font-weight="700">Skills</text>
+    <text x="96.8" y="536" fill="#6E7A86">21 from 10 repos via the skills CLI</text>
+    <text x="64.4" y="557" fill="#6E7A86">$ npx -y skills@latest add heygen-com/hyperframes -g -y -a claude-code -s hyperframes …</text>
+    <text x="48.2" y="578" fill="#A85FF1">+</text>
+    <text x="64.4" y="578" fill="#C8D0D9">hyperframes</text>
+    <text x="315.5" y="578" fill="#1FC79C">installed</text>
+    <text x="48.2" y="599" fill="#A85FF1">+</text>
+    <text x="64.4" y="599" fill="#C8D0D9">media-use</text>
+    <text x="315.5" y="599" fill="#1FC79C">installed</text>
+    <text x="64.4" y="620" fill="#6E7A86">⋮</text>
+    <rect x="32" y="650" width="3.5" height="15" rx="1" fill="#A85FF1"/>
+    <text x="40.1" y="662" fill="#E6E9EE" font-weight="700">Tools</text>
+    <text x="88.7" y="662" fill="#6E7A86">with their own installers (skills + agents + hooks)</text>
+    <text x="48.2" y="683" fill="#A85FF1">+</text>
+    <text x="64.4" y="683" fill="#C8D0D9">impeccable</text>
+    <text x="315.5" y="683" fill="#1FC79C">installed</text>
+    <text x="48.2" y="704" fill="#A85FF1">+</text>
+    <text x="64.4" y="704" fill="#C8D0D9">app-store-compliance</text>
+    <text x="315.5" y="704" fill="#1FC79C">installed</text>
+    <text x="48.2" y="746" fill="#E6E9EE" font-weight="700">Done.</text>
+    <text x="104.9" y="746" fill="#1FC79C">35 installed</text>
+    <text x="210.2" y="746" fill="#6E7A86">·</text>
+    <text x="226.4" y="746" fill="#6E7A86">0 already there</text>
+    <text x="356.0" y="746" fill="#6E7A86">·</text>
+    <text x="372.2" y="746" fill="#6E7A86">0 failed</text>
   </g>
 </svg>

@@ -1,0 +1,1 @@
+{ "description": "HUD band: a 2 s ticker reading $.session.usage, $.session.model and git status, turn.step for effort, tool.call to note tree changes, an AbovePrompt drawing (one SVG row on desktop, a text row on the terminal) and /hud", "modules": ["./register.tsx"] }

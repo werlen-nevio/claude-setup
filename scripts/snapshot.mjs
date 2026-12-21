@@ -25,6 +25,7 @@ if (!manifest) { console.error('cannot read setup.json'); process.exit(1); }
 // What the repo knows about
 const knownSkills = new Set([
   ...manifest.skills.flatMap((s) => s.skills),
+  ...(manifest.guard?.skills ?? []).flatMap((s) => s.skills),
   ...manifest.tools.map((t) => t.id),
   ...manifest.retired.map((r) => r.name),
 ]);

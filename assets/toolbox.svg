@@ -1,112 +1,126 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1120" viewBox="0 0 1280 1120" role="img" aria-labelledby="title desc">
   <title id="title">What's in the toolbox</title>
-  <desc id="desc">Eight groups: Design and UI (16 skills), Video and Motion (5), CAD and Hardware (9), Security (85 skills, 16 commands), Code understanding (LogicTrail, 2 skills), App Store shipping (skill, hook and command), Focus (1 skill), and the claude.ai account (10 connectors, 15 skills).</desc>
+  <desc id="desc">Ten groups: Design and UI (16 skills), Video and Motion (5), CAD and Hardware (9), Security (85 skills, 16 commands), Code understanding (LogicTrail, 2 skills), App Store shipping (skill, hook and command), Focus (1 skill), the claude.ai account (10 connectors, 15 skills), and Claude's interface (4 mods: the sternwarte theme and the hud row, both my own, and the KOZMOS halo and questline rows), and process and browser (Superpowers with 15 skills, the Playwright CLI and the Chrome DevTools MCP server).</desc>
   <defs>
-    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
-      <circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity="0.05"/>
+    <pattern id="dots" width="260" height="200" patternUnits="userSpaceOnUse">
+      <circle cx="43.3" cy="81.9" r="0.5" fill="#DFE4EC" fill-opacity="0.15"/>
+      <circle cx="207.8" cy="54.1" r="0.5" fill="#DFE4EC" fill-opacity="0.23"/>
+      <circle cx="123.7" cy="63" r="1" fill="#DFE4EC" fill-opacity="0.28"/>
+      <circle cx="57.2" cy="9.9" r="0.5" fill="#DFE4EC" fill-opacity="0.17"/>
+      <circle cx="221.1" cy="131.3" r="0.9" fill="#DFE4EC" fill-opacity="0.12"/>
+      <circle cx="88.5" cy="196" r="0.6" fill="#DFE4EC" fill-opacity="0.26"/>
+      <circle cx="86.1" cy="83.2" r="0.6" fill="#DFE4EC" fill-opacity="0.18"/>
+      <circle cx="133.1" cy="17.6" r="1.1" fill="#DFE4EC" fill-opacity="0.15"/>
+      <circle cx="220.8" cy="24.3" r="0.7" fill="#DFE4EC" fill-opacity="0.14"/>
+      <circle cx="23.2" cy="116.9" r="0.5" fill="#D6B8FB" fill-opacity="0.19"/>
+      <circle cx="74.1" cy="156.3" r="0.7" fill="#DFE4EC" fill-opacity="0.24"/>
+      <circle cx="224.2" cy="76.2" r="0.8" fill="#DFE4EC" fill-opacity="0.21"/>
+      <circle cx="229.7" cy="142.6" r="0.9" fill="#DFE4EC" fill-opacity="0.13"/>
+      <circle cx="199.8" cy="147.3" r="0.7" fill="#DFE4EC" fill-opacity="0.10"/>
+      <circle cx="198.6" cy="120.5" r="0.8" fill="#DFE4EC" fill-opacity="0.16"/>
+      <circle cx="151.7" cy="90.7" r="1" fill="#D6B8FB" fill-opacity="0.18"/>
     </pattern>
-    <clipPath id="frame"><rect width="1280" height="800" rx="22"/></clipPath>
+    <clipPath id="frame"><rect width="1280" height="1120" rx="22"/></clipPath>
     <style>
       .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
       .mono { font-family: 'Cascadia Code', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
-      .card { fill: #141417; stroke: #26262C; }
-      .num { font-size: 40px; font-weight: 700; fill: #F4F1EC; }
-      .unit { font-size: 11.5px; font-weight: 600; fill: #77757F; letter-spacing: 1.4px; }
-      .name { font-size: 19px; font-weight: 600; fill: #F4F1EC; }
-      .item { font-size: 12.5px; fill: #A3A1AA; }
+      .card { fill: #111418; stroke: #1F242B; }
+      .num { font-size: 40px; font-weight: 700; fill: #E6E9EE; }
+      .unit { font-size: 13.5px; font-weight: 500; fill: #85929E; }
+      .name { font-size: 19px; font-weight: 600; fill: #E6E9EE; }
+      .item { font-size: 12.5px; fill: #A0ACBB; }
       .icon { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     </style>
   </defs>
 
   <g clip-path="url(#frame)">
-    <rect width="1280" height="800" fill="#0C0C0E"/>
-    <rect width="1280" height="800" fill="url(#dots)"/>
+    <rect width="1280" height="1120" fill="#0C0F11"/>
+    <rect width="1280" height="1120" fill="url(#dots)"/>
   </g>
-  <rect x="0.5" y="0.5" width="1279" height="799" rx="21.5" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+  <rect x="0.5" y="0.5" width="1279" height="1119" rx="21.5" fill="none" stroke="#A85FF1" stroke-opacity="0.22"/>
 
-  <text x="48" y="64" class="mono" font-size="13" fill="#E8875B" letter-spacing="2">WHAT'S INSIDE</text>
-  <text x="46" y="106" class="sans" font-size="34" font-weight="700" fill="#F4F1EC" letter-spacing="-0.6">The toolbox, grouped by what it is for</text>
-  <text x="1232" y="106" text-anchor="end" class="sans" font-size="15" fill="#77757F">counts are skills unless noted</text>
+  <text x="46" y="92" class="sans" font-size="34" font-weight="700" fill="#E6E9EE" letter-spacing="-0.6">The toolbox, grouped by what it is for</text>
+  <text x="1232" y="92" text-anchor="end" class="sans" font-size="15" fill="#85929E">counts are skills unless noted</text>
 
   <!-- ───────── row 1 ───────── -->
 
   <!-- Design & UI -->
   <g transform="translate(48 140)">
     <rect class="card" width="281" height="300" rx="16"/>
-    <rect x="18" y="0" width="245" height="2.5" rx="1.25" fill="#F28C6A"/>
-    <rect x="24" y="26" width="44" height="44" rx="12" fill="#F28C6A" fill-opacity="0.14"/>
-    <g class="icon" stroke="#F28C6A" transform="translate(46 48)">
+    <rect x="18" y="0" width="245" height="2.5" rx="1.25" fill="#D46EC0"/>
+    <rect x="24" y="26" width="44" height="44" rx="12" fill="#D46EC0" fill-opacity="0.14"/>
+    <g class="icon" stroke="#D46EC0" transform="translate(46 48)">
       <circle cx="-3.5" cy="-3.5" r="7"/>
       <rect x="-2" y="-2" width="11" height="11" rx="2.5"/>
     </g>
     <text x="24" y="126" class="sans num">16</text>
-    <text x="24" y="148" class="sans unit">SKILLS · INCL. 1 PLUGIN</text>
+    <text x="24" y="148" class="sans unit">skills, incl. a plugin</text>
     <text x="24" y="186" class="sans name">Design &amp; UI</text>
     <g class="mono item">
-      <text x="24" y="216">impeccable <tspan fill="#5D5C66">+ 5 agents</tspan></text>
+      <text x="24" y="216">impeccable <tspan fill="#5C6773">+ 5 agents</tspan></text>
       <text x="24" y="238">design-taste-frontend</text>
       <text x="24" y="260">logo-design · unslop</text>
-      <text x="24" y="282">frontend-design <tspan fill="#5D5C66">+11 more</tspan></text>
+      <text x="24" y="282">frontend-design <tspan fill="#5C6773">+11 more</tspan></text>
     </g>
   </g>
 
   <!-- Video & Motion -->
   <g transform="translate(349 140)">
     <rect class="card" width="281" height="300" rx="16"/>
-    <rect x="18" y="0" width="245" height="2.5" rx="1.25" fill="#B794F6"/>
-    <rect x="24" y="26" width="44" height="44" rx="12" fill="#B794F6" fill-opacity="0.14"/>
-    <g class="icon" stroke="#B794F6" transform="translate(46 48)">
+    <rect x="18" y="0" width="245" height="2.5" rx="1.25" fill="#F07A5C"/>
+    <rect x="24" y="26" width="44" height="44" rx="12" fill="#F07A5C" fill-opacity="0.14"/>
+    <g class="icon" stroke="#F07A5C" transform="translate(46 48)">
       <rect x="-10" y="-8" width="20" height="16" rx="3.5"/>
-      <path d="M-2.5 -3.5 L3.5 0 L-2.5 3.5 Z" fill="#B794F6"/>
+      <path d="M-2.5 -3.5 L3.5 0 L-2.5 3.5 Z" fill="#F07A5C"/>
     </g>
     <text x="24" y="126" class="sans num">5</text>
-    <text x="24" y="148" class="sans unit">SKILLS</text>
+    <text x="24" y="148" class="sans unit">skills</text>
     <text x="24" y="186" class="sans name">Video &amp; Motion</text>
     <g class="mono item">
       <text x="24" y="216">hyperframes · -cli</text>
       <text x="24" y="238">hyperframes-registry</text>
       <text x="24" y="260">media-use</text>
-      <text x="24" y="282">brag <tspan fill="#5D5C66">→ launch videos</tspan></text>
+      <text x="24" y="282">brag <tspan fill="#5C6773">→ launch videos</tspan></text>
     </g>
   </g>
 
   <!-- CAD & Hardware -->
   <g transform="translate(650 140)">
     <rect class="card" width="281" height="300" rx="16"/>
-    <rect x="18" y="0" width="245" height="2.5" rx="1.25" fill="#5EC4D8"/>
-    <rect x="24" y="26" width="44" height="44" rx="12" fill="#5EC4D8" fill-opacity="0.14"/>
-    <g class="icon" stroke="#5EC4D8" transform="translate(46 48)">
+    <rect x="18" y="0" width="245" height="2.5" rx="1.25" fill="#11B7D4"/>
+    <rect x="24" y="26" width="44" height="44" rx="12" fill="#11B7D4" fill-opacity="0.14"/>
+    <g class="icon" stroke="#11B7D4" transform="translate(46 48)">
       <path d="M0 -10 L9 -5 L9 5 L0 10 L-9 5 L-9 -5 Z"/>
       <path d="M-9 -5 L0 0 L9 -5 M0 0 L0 10"/>
     </g>
     <text x="24" y="126" class="sans num">9</text>
-    <text x="24" y="148" class="sans unit">SKILLS · INCL. 1 PLUGIN</text>
+    <text x="24" y="148" class="sans unit">skills, incl. a plugin</text>
     <text x="24" y="186" class="sans name">CAD &amp; Hardware</text>
     <g class="mono item">
-      <text x="24" y="216">text-to-cad <tspan fill="#5D5C66">plugin + MCP</tspan></text>
+      <text x="24" y="216">text-to-cad <tspan fill="#5C6773">plugin + MCP</tspan></text>
       <text x="24" y="238">cad · fea · pcb · print3d</text>
       <text x="24" y="260">engineering-drawing</text>
-      <text x="24" y="282">cad-drawings <tspan fill="#5D5C66">DWG/DXF</tspan></text>
+      <text x="24" y="282">cad-drawings <tspan fill="#5C6773">DWG/DXF</tspan></text>
     </g>
   </g>
 
   <!-- Security -->
   <g transform="translate(951 140)">
     <rect class="card" width="281" height="300" rx="16"/>
-    <rect x="18" y="0" width="245" height="2.5" rx="1.25" fill="#F06A6A"/>
-    <rect x="24" y="26" width="44" height="44" rx="12" fill="#F06A6A" fill-opacity="0.14"/>
-    <g class="icon" stroke="#F06A6A" transform="translate(46 48)">
+    <rect x="18" y="0" width="245" height="2.5" rx="1.25" fill="#E35535"/>
+    <rect x="24" y="26" width="44" height="44" rx="12" fill="#E35535" fill-opacity="0.14"/>
+    <g class="icon" stroke="#E35535" transform="translate(46 48)">
       <path d="M0 -10 L8 -7 V-1 C8 5 4 8.5 0 10 C-4 8.5 -8 5 -8 -1 V-7 Z"/>
       <path d="M-3.5 0 L-1 2.5 L4 -2.5"/>
     </g>
     <text x="24" y="126" class="sans num">85</text>
-    <text x="24" y="148" class="sans unit">SKILLS · 16 COMMANDS</text>
+    <text x="24" y="148" class="sans unit">skills and 16 commands</text>
     <text x="24" y="186" class="sans name">Security research</text>
     <g class="mono item">
-      <text x="24" y="216">claude-bughunter <tspan fill="#5D5C66">plugin</tspan></text>
+      <text x="24" y="216">claude-bughunter <tspan fill="#5C6773">plugin</tspan></text>
       <text x="24" y="238">/recon /hunt /chain</text>
       <text x="24" y="260">/validate /report</text>
-      <text x="24" y="282" fill="#5D5C66">authorized testing only</text>
+      <text x="24" y="282" fill="#5C6773">authorized testing only</text>
     </g>
   </g>
 
@@ -115,84 +129,143 @@
   <!-- Code understanding -->
   <g transform="translate(48 460)">
     <rect class="card" width="281" height="300" rx="16"/>
-    <rect x="18" y="0" width="245" height="2.5" rx="1.25" fill="#8BD17C"/>
-    <rect x="24" y="26" width="44" height="44" rx="12" fill="#8BD17C" fill-opacity="0.14"/>
-    <g class="icon" stroke="#8BD17C" transform="translate(46 48)">
+    <rect x="18" y="0" width="245" height="2.5" rx="1.25" fill="#1FC79C"/>
+    <rect x="24" y="26" width="44" height="44" rx="12" fill="#1FC79C" fill-opacity="0.14"/>
+    <g class="icon" stroke="#1FC79C" transform="translate(46 48)">
       <circle cx="-7" cy="-7" r="2.6"/>
       <circle cx="7" cy="0" r="2.6"/>
       <circle cx="-7" cy="7" r="2.6"/>
       <path d="M-4.4 -7 H0 C3 -7 4.4 -5 4.4 -2.4 M-4.4 7 H0 C3 7 4.4 5 4.4 2.4"/>
     </g>
     <text x="24" y="126" class="sans num">2</text>
-    <text x="24" y="148" class="sans unit">SKILLS · MY OWN PLUGIN</text>
+    <text x="24" y="148" class="sans unit">skills, my own plugin</text>
     <text x="24" y="186" class="sans name">Code understanding</text>
     <g class="mono item">
       <text x="24" y="216">logictrail</text>
       <text x="24" y="238">/logictrail:explain</text>
       <text x="24" y="260">/logictrail:update</text>
-      <text x="24" y="282" fill="#5D5C66">file:line behind every step</text>
+      <text x="24" y="282" fill="#5C6773">file:line behind every step</text>
     </g>
   </g>
 
   <!-- App Store shipping -->
   <g transform="translate(349 460)">
     <rect class="card" width="281" height="300" rx="16"/>
-    <rect x="18" y="0" width="245" height="2.5" rx="1.25" fill="#F5C451"/>
-    <rect x="24" y="26" width="44" height="44" rx="12" fill="#F5C451" fill-opacity="0.14"/>
-    <g class="icon" stroke="#F5C451" transform="translate(46 48)">
+    <rect x="18" y="0" width="245" height="2.5" rx="1.25" fill="#E0A63A"/>
+    <rect x="24" y="26" width="44" height="44" rx="12" fill="#E0A63A" fill-opacity="0.14"/>
+    <g class="icon" stroke="#E0A63A" transform="translate(46 48)">
       <path d="M0 5 V-9 M-5 -4 L0 -9 L5 -4"/>
       <path d="M-9 3 V9 H9 V3"/>
     </g>
     <text x="24" y="126" class="sans num">1</text>
-    <text x="24" y="148" class="sans unit">SKILL · HOOK · COMMAND</text>
+    <text x="24" y="148" class="sans unit">skill, hook and command</text>
     <text x="24" y="186" class="sans name">App Store shipping</text>
     <g class="mono item">
       <text x="24" y="216">app-store-compliance</text>
       <text x="24" y="238">/app-store-audit</text>
       <text x="24" y="260">guard hook on submit</text>
-      <text x="24" y="282" fill="#5D5C66">128 rejection patterns</text>
+      <text x="24" y="282" fill="#5C6773">128 rejection patterns</text>
     </g>
   </g>
 
   <!-- Focus -->
   <g transform="translate(650 460)">
     <rect class="card" width="281" height="300" rx="16"/>
-    <rect x="18" y="0" width="245" height="2.5" rx="1.25" fill="#9AA4B2"/>
-    <rect x="24" y="26" width="44" height="44" rx="12" fill="#9AA4B2" fill-opacity="0.14"/>
-    <g class="icon" stroke="#9AA4B2" transform="translate(46 48)">
+    <rect x="18" y="0" width="245" height="2.5" rx="1.25" fill="#A0ACBB"/>
+    <rect x="24" y="26" width="44" height="44" rx="12" fill="#A0ACBB" fill-opacity="0.14"/>
+    <g class="icon" stroke="#A0ACBB" transform="translate(46 48)">
       <circle r="9.5"/>
       <circle r="5"/>
-      <circle r="1.2" fill="#9AA4B2"/>
+      <circle r="1.2" fill="#A0ACBB"/>
     </g>
     <text x="24" y="126" class="sans num">1</text>
-    <text x="24" y="148" class="sans unit">SKILL · OUTPUT STYLE</text>
+    <text x="24" y="148" class="sans unit">skill, an answer style</text>
     <text x="24" y="186" class="sans name">Focus</text>
     <g class="mono item">
       <text x="24" y="216">i-have-adhd</text>
       <text x="24" y="238">next action first</text>
       <text x="24" y="260">numbered steps, no tangents</text>
-      <text x="24" y="282" fill="#5D5C66">"stop adhd mode" to exit</text>
+      <text x="24" y="282" fill="#5C6773">"stop adhd mode" to exit</text>
     </g>
   </g>
 
   <!-- claude.ai account -->
   <g transform="translate(951 460)">
-    <rect class="card" width="281" height="300" rx="16" stroke-dasharray="5 5" stroke="#3A3A44"/>
-    <rect x="18" y="0" width="245" height="2.5" rx="1.25" fill="#7AA2F7"/>
-    <rect x="24" y="26" width="44" height="44" rx="12" fill="#7AA2F7" fill-opacity="0.14"/>
-    <g class="icon" stroke="#7AA2F7" transform="translate(46 48)">
+    <rect class="card" width="281" height="300" rx="16" stroke-dasharray="5 5" stroke="#2C323B"/>
+    <rect x="18" y="0" width="245" height="2.5" rx="1.25" fill="#5B9FD4"/>
+    <rect x="24" y="26" width="44" height="44" rx="12" fill="#5B9FD4" fill-opacity="0.14"/>
+    <g class="icon" stroke="#5B9FD4" transform="translate(46 48)">
       <path d="M-4 -10 V-5 M4 -10 V-5"/>
       <path d="M-8 -5 H8 V-1 C8 4 4.5 6.5 0 6.5 C-4.5 6.5 -8 4 -8 -1 Z"/>
       <path d="M0 6.5 V10"/>
     </g>
     <text x="24" y="126" class="sans num">10</text>
-    <text x="24" y="148" class="sans unit">CONNECTORS · 15 SKILLS</text>
+    <text x="24" y="148" class="sans unit">connectors and 15 skills</text>
     <text x="24" y="186" class="sans name">claude.ai account</text>
     <g class="mono item">
       <text x="24" y="216">Gmail · Calendar · Drive</text>
       <text x="24" y="238">Notion · Atlassian · Asana</text>
       <text x="24" y="260">Context7 · Expo · Goodnotes</text>
-      <text x="24" y="282" fill="#5D5C66">come with the login</text>
+      <text x="24" y="282" fill="#5C6773">come with the login</text>
+    </g>
+  </g>
+  <!-- ───────── row 3 ───────── -->
+
+  <!-- Claude's interface -->
+  <g transform="translate(48 780)">
+    <rect class="card" width="1184" height="140" rx="16"/>
+    <rect x="18" y="0" width="1148" height="2.5" rx="1.25" fill="#A85FF1"/>
+    <rect x="24" y="26" width="44" height="44" rx="12" fill="#A85FF1" fill-opacity="0.14"/>
+    <g class="icon" stroke="#A85FF1" transform="translate(46 48)">
+      <rect x="-10" y="-9" width="20" height="18" rx="3.5"/>
+      <path d="M-6 3 H6"/>
+      <path d="M-6 -2.5 H1"/>
+    </g>
+    <text x="24" y="122" class="sans num">4</text>
+    <text x="56" y="122" class="sans unit">mods, 2 of them mine</text>
+    <text x="88" y="45" class="sans name">Claude's interface</text>
+    <text x="88" y="66" class="sans item">theme and rows above the prompt</text>
+    <line x1="330" y1="26" x2="330" y2="114" stroke="#1F242B"/>
+    <g class="mono item">
+      <text x="356" y="52">sternwarte <tspan fill="#5C6773">my own</tspan></text>
+      <text x="356" y="74">Black &amp; Amethyst theme</text>
+      <text x="356" y="96" fill="#5C6773">flat, or a night sky</text>
+      <text x="646" y="52">hud <tspan fill="#5C6773">my own</tspan></text>
+      <text x="646" y="74">context · limits · cost · git</text>
+      <text x="646" y="96" fill="#5C6773">one row above the prompt</text>
+      <text x="936" y="52">halo · questline</text>
+      <text x="936" y="74">mood line · task bar</text>
+      <text x="936" y="96" fill="#5C6773">KOZMOS mods</text>
+    </g>
+  </g>
+
+  <!-- ───────── row 4 ───────── -->
+
+  <!-- Process & browser -->
+  <g transform="translate(48 940)">
+    <rect class="card" width="1184" height="140" rx="16"/>
+    <rect x="18" y="0" width="1148" height="2.5" rx="1.25" fill="#38C7BD"/>
+    <rect x="24" y="26" width="44" height="44" rx="12" fill="#38C7BD" fill-opacity="0.14"/>
+    <g class="icon" stroke="#38C7BD" transform="translate(46 48)">
+      <rect x="-10" y="-9" width="20" height="18" rx="3.5"/>
+      <path d="M-10 -3.5 H10"/>
+      <path d="M-5 2.5 L-2 5.5 L4.5 -0.5"/>
+    </g>
+    <text x="24" y="122" class="sans num">16</text>
+    <text x="78" y="122" class="sans unit">skills, an MCP server and a hook</text>
+    <text x="88" y="45" class="sans name">Process &amp; browser</text>
+    <text x="88" y="66" class="sans item">plan, test, check it in Chrome</text>
+    <line x1="330" y1="26" x2="330" y2="114" stroke="#1F242B"/>
+    <g class="mono item">
+      <text x="356" y="52">superpowers <tspan fill="#5C6773">plugin</tspan></text>
+      <text x="356" y="74">brainstorm · plan · TDD</text>
+      <text x="356" y="96" fill="#5C6773">debug · verify · finish</text>
+      <text x="646" y="52">playwright-cli <tspan fill="#5C6773">tool</tspan></text>
+      <text x="646" y="74">click flows · e2e tests</text>
+      <text x="646" y="96" fill="#5C6773">headless Chrome, pinned</text>
+      <text x="936" y="52">chrome-devtools <tspan fill="#5C6773">MCP</tspan></text>
+      <text x="936" y="74">console · network · perf</text>
+      <text x="936" y="96" fill="#5C6773">no telemetry, own profile</text>
     </g>
   </g>
 </svg>
