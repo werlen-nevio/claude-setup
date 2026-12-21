@@ -22,8 +22,13 @@ jobs:
           node -e '
             const m = require("./setup.json");
             const repo = /^[\w.-]+\/[\w.-]+$/;
+            const fs = require("fs");
+            // My own mods live in this repo: "./mods" with the plugin's folder and its marketplace entry.
+            const ownMod = p => p.marketplace.startsWith("./")
+              && fs.existsSync(`${p.marketplace}/${p.id}/.claude-plugin/plugin.json`)
+              && require(`${p.marketplace}/.claude-plugin/marketplace.json`).plugins.some(x => x.name === p.id);
             const bad = [
-              ...m.plugins.filter(p => !repo.test(p.marketplace)).map(p => p.id),
+              ...m.plugins.filter(p => !repo.test(p.marketplace) && !ownMod(p)).map(p => p.id),
               ...[...m.skills, ...m.guard.skills].filter(s => !repo.test(s.source)).map(s => s.source),
               ...m.guard.hooks.filter(h => !require("fs").existsSync(h.file)).map(h => h.file),
             ];

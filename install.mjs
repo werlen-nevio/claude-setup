@@ -396,8 +396,45 @@ async function updatePlugin(installedId, env) {
   return u.ok ? run('claude', ['plugin', 'install', installedId, '--scope', 'user']) : u;
 }
 
+const versionParts = (v) => String(v ?? '0').split(/[.+-]/).slice(0, 3).map((n) => parseInt(n, 10) || 0);
+function isNewer(a, b) {
+  const [x, y] = [versionParts(a), versionParts(b)];
+  for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i];
+  return false;
+}
+
+/**
+ * One of my own mods, kept in this repo (marketplace "./mods"): its folder is copied to
+ * ~/.claude/<marketplaceName> and the marketplace is added from there, so the mod keeps
+ * working when this clone moves or goes. A copy already there is only replaced by a newer
+ * version from the repo; a newer copy on the machine (one being worked on) is left alone.
+ */
+function syncOwnMod(p) {
+  const from = path.join(ROOT, p.marketplace);
+  const to = path.join(CLAUDE_DIR, p.marketplaceName);
+  const listOf = (dir) => readJson(path.join(dir, '.claude-plugin', 'marketplace.json'), null);
+  const repo = listOf(from);
+  const entry = repo?.plugins?.find((x) => x.name === p.id);
+  if (!entry) return { ok: false, error: `${p.id} is not in ${p.marketplace}/.claude-plugin/marketplace.json` };
+  const here = listOf(to) ?? { ...repo, plugins: [] };
+  const have = here.plugins?.find((x) => x.name === p.id);
+  if (have && !isNewer(entry.version, have.version)) {
+    if (isNewer(have.version, entry.version)) log(`    ${c.dim(`${pretty(to)} has ${p.id} ${have.version}, newer than the repo's ${entry.version}: kept`)}`);
+    return { ok: true, path: to };
+  }
+  log(`    ${c.dim(`copy ${p.marketplace}/${p.id} ${entry.version} → ${pretty(to)}`)}`);
+  if (OPTS.dryRun) return { ok: true, path: to };
+  fs.rmSync(path.join(to, p.id), { recursive: true, force: true });
+  fs.cpSync(path.join(from, p.id), path.join(to, p.id), { recursive: true });
+  here.plugins = [...(here.plugins ?? []).filter((x) => x.name !== p.id), entry];
+  fs.mkdirSync(path.join(to, '.claude-plugin'), { recursive: true });
+  fs.writeFileSync(path.join(to, '.claude-plugin', 'marketplace.json'), JSON.stringify(here, null, 2) + '\n');
+  return { ok: true, path: to };
+}
+
 async function doPlugins(manifest, env) {
-  heading('Plugins', `${manifest.plugins.length} from their GitHub marketplaces`);
+  const own = manifest.plugins.filter((p) => p.marketplace.startsWith('./')).length;
+  heading('Plugins', own ? `${manifest.plugins.length - own} from their GitHub marketplaces, ${own} of my own from this repo` : `${manifest.plugins.length} from their GitHub marketplaces`);
   if (!env.claude && !OPTS.dryRun) {
     for (const p of manifest.plugins) record('plugins', p.id, 'failed', 'Claude Code CLI not found');
     return;
@@ -408,6 +445,12 @@ async function doPlugins(manifest, env) {
     const fullId = `${p.id}@${p.marketplaceName}`;
     const there = pluginInstalled(ids, p);
     if (there && !OPTS.force) { record('plugins', p.id, 'present'); continue; }
+    let source = p.marketplace;
+    if (p.marketplace.startsWith('./')) {
+      const s = syncOwnMod(p);
+      if (!s.ok) { record('plugins', p.id, 'failed', s.error); continue; }
+      source = s.path;
+    }
     if (there) {
       const installedId = ids.find((id) => id.split('@')[0] === p.id);
       const r = await updatePlugin(installedId, env);
@@ -415,7 +458,7 @@ async function doPlugins(manifest, env) {
       continue;
     }
     if (!markets.has(p.marketplaceName)) {
-      const m = run('claude', ['plugin', 'marketplace', 'add', p.marketplace]);
+      const m = run('claude', ['plugin', 'marketplace', 'add', source]);
       if (!m.ok) { record('plugins', p.id, 'failed', `could not add marketplace ${p.marketplace}`); continue; }
       markets.add(p.marketplaceName);
     }
