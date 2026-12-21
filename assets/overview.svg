@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
   <title id="title">How the setup fits together</title>
-  <desc id="desc">install.mjs reads setup.json and installs settings, 8 plugins, 21 skills and 2 tools. Those bring along 5 subagents, 4 hooks, 21 slash commands and 2 MCP servers. The claude.ai login adds 10 connectors and 15 account skills. Credentials, history and memory are never part of the repo.</desc>
+  <desc id="desc">install.mjs reads setup.json and installs settings, 9 plugins, 21 skills, 3 tools and an MCP server. Those bring along 5 subagents, 5 hooks, 21 slash commands and 3 MCP servers. The claude.ai login adds 10 connectors and 15 account skills. Credentials, history and memory are never part of the repo.</desc>
   <defs>
     <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
       <circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity="0.05"/>
@@ -56,9 +56,9 @@
     <rect class="box" width="340" height="92" rx="14"/>
     <circle cx="24" cy="29" r="4" fill="#E8875B"/>
     <text x="38" y="35" class="sans ttl">Plugins</text>
-    <text x="318" y="40" text-anchor="end" class="sans cnt" fill="#E8875B">8</text>
+    <text x="318" y="40" text-anchor="end" class="sans cnt" fill="#E8875B">9</text>
     <text x="24" y="62" class="mono det">logictrail · unslop · text-to-cad</text>
-    <text x="24" y="80" class="mono det">claude-bughunter · 4 interface mods</text>
+    <text x="24" y="80" class="mono det">bughunter · superpowers · 4 mods</text>
   </g>
   <g transform="translate(48 392)">
     <rect class="box" width="340" height="92" rx="14"/>
@@ -72,9 +72,9 @@
     <rect class="box" width="340" height="92" rx="14"/>
     <circle cx="24" cy="29" r="4" fill="#E8875B"/>
     <text x="38" y="35" class="sans ttl">Tools</text>
-    <text x="318" y="40" text-anchor="end" class="sans cnt" fill="#E8875B">2</text>
-    <text x="24" y="62" class="mono det">impeccable · own installer</text>
-    <text x="24" y="80" class="mono det">app-store-compliance · install.sh</text>
+    <text x="318" y="40" text-anchor="end" class="sans cnt" fill="#E8875B">3</text>
+    <text x="24" y="62" class="mono det">impeccable · app-store-compliance</text>
+    <text x="24" y="80" class="mono det">playwright-cli · pinned npm</text>
   </g>
 
   <!-- ───── column 2 ───── -->
@@ -90,9 +90,9 @@
     <rect class="box" width="340" height="92" rx="14"/>
     <circle cx="24" cy="29" r="4" fill="#7AA2F7"/>
     <text x="38" y="35" class="sans ttl">Hooks</text>
-    <text x="318" y="40" text-anchor="end" class="sans cnt" fill="#7AA2F7">4</text>
-    <text x="24" y="62" class="mono det">design detector on every UI edit</text>
-    <text x="24" y="80" class="mono det">guard before store submits</text>
+    <text x="318" y="40" text-anchor="end" class="sans cnt" fill="#7AA2F7">5</text>
+    <text x="24" y="62" class="mono det">design detector · store guard</text>
+    <text x="24" y="80" class="mono det">superpowers at session start</text>
   </g>
   <g transform="translate(470 392)">
     <rect class="box" width="340" height="92" rx="14"/>
@@ -106,9 +106,9 @@
     <rect class="box" width="340" height="92" rx="14"/>
     <circle cx="24" cy="29" r="4" fill="#7AA2F7"/>
     <text x="38" y="35" class="sans ttl">MCP servers</text>
-    <text x="318" y="40" text-anchor="end" class="sans cnt" fill="#7AA2F7">2</text>
-    <text x="24" y="62" class="mono det">cad · from text-to-cad, local</text>
-    <text x="24" y="80" class="mono det">hackerone · optional API token</text>
+    <text x="318" y="40" text-anchor="end" class="sans cnt" fill="#7AA2F7">3</text>
+    <text x="24" y="62" class="mono det">cad · hackerone · from plugins</text>
+    <text x="24" y="80" class="mono det">chrome-devtools · pinned, no telemetry</text>
   </g>
 
   <!-- ───── column 3 ───── -->

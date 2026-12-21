@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="My Claude Code setup: 120 skills, 8 plugins, 5 agents, 5 hooks and 10 connectors, installable with one command" width="100%">
+  <img src="assets/banner.svg" alt="My Claude Code setup: 136 skills, 9 plugins, 5 agents, 6 hooks and 10 connectors, installable with one command" width="100%">
 </p>
 
 <p align="center">
@@ -56,9 +56,9 @@ node install.mjs             # install
 | `--check` | Shows what is installed and what is missing. Changes nothing. |
 | `--dry-run` | Prints every command it would run. Changes nothing. |
 | `--yes`, `-y` | Skips the confirmation question. Plugins and skills SkillSpector flags are skipped, not installed. |
-| `--only <list>` | Runs only these sections: `settings`, `guard`, `plugins`, `skills`, `tools`. |
+| `--only <list>` | Runs only these sections: `settings`, `guard`, `plugins`, `skills`, `tools`, `mcp`. |
 | `--skip <list>` | Leaves these sections out, e.g. `--skip settings`. |
-| `--force` | Updates plugins and reinstalls skills that are already there. |
+| `--force` | Updates plugins, reinstalls skills and tools that are already there, and replaces an MCP server whose entry differs from `setup.json`. |
 | `--no-scan` | Installs plugins and skills without the SkillSpector scan. |
 
 The wrappers pass options through: `.\install.ps1 --check` or `./install.sh --only skills`.
@@ -68,13 +68,13 @@ The installer is idempotent: run it again and it only installs what is missing. 
 </details>
 
 <p align="center">
-  <img src="assets/terminal.svg" alt="Terminal: the one-line installer clones the repo, shows the plan, then installs 8 plugins, 21 skills and 2 tools. 32 installed, 0 failed." width="100%">
+  <img src="assets/terminal.svg" alt="Terminal: the one-line installer clones the repo, shows the plan, then installs 9 plugins, 21 skills, 3 tools and an MCP server. 35 installed, 0 failed." width="100%">
 </p>
 
 ## What's inside
 
 <p align="center">
-  <img src="assets/toolbox.svg" alt="Nine groups: Design and UI, Video and Motion, CAD and Hardware, Security research, Code understanding, App Store shipping, Focus, the claude.ai account, and Claude's interface with 4 mods" width="100%">
+  <img src="assets/toolbox.svg" alt="Ten groups: Design and UI, Video and Motion, CAD and Hardware, Security research, Code understanding, App Store shipping, Focus, the claude.ai account, Claude's interface with 4 mods, and process and browser with Superpowers, Playwright CLI and Chrome DevTools" width="100%">
 </p>
 
 ### Design & UI
@@ -109,6 +109,16 @@ The installer is idempotent: run it again and it only installs what is missing. 
 | | What it does | From |
 |---|---|---|
 | **logictrail** · *plugin, my own* | Ask your codebase how it works. `/logictrail:explain` traces the real execution path behind a question, step by step, with the file and line behind every step. `/logictrail:update` re-runs saved flows after the code changed. | [werlen-nevio/LogicTrail](https://github.com/werlen-nevio/LogicTrail) |
+
+### Process & browser
+
+How the work is done, and checked where it runs. Superpowers is on in every session; Playwright and DevTools are what its verification and debugging steps use for web apps.
+
+| | What it does | From |
+|---|---|---|
+| **superpowers** · *plugin* | A development process: brainstorm and agree on a design, write a plan, test first, debug systematically, verify before calling it done. 15 skills and a `SessionStart` hook that puts them first in every session. Brainstorm-preview telemetry off. | [obra/superpowers](https://github.com/obra/superpowers) |
+| **playwright-cli** · *tool* | Drives a real browser from the shell: open a page, click through a flow, fill forms, screenshots, snapshots, end-to-end tests. Pinned to the reviewed version; its skill no longer pre-approves `run-code` and `npx playwright`, so those ask first. | [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli) |
+| **chrome-devtools** · *MCP server* | Chrome DevTools for the agent: console, network, performance traces with insights, Lighthouse, memory snapshots. Pinned, registered directly with usage statistics, CrUX lookups and update checks off, in a throwaway Chrome profile. | [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) |
 
 ### App Store shipping
 
@@ -152,16 +162,17 @@ Every item with its full description is in the [catalog](docs/CATALOG.md).
 ## How it fits together
 
 <p align="center">
-  <img src="assets/overview.svg" alt="install.mjs installs settings, 8 plugins, 21 skills and 2 tools; those bring 5 subagents, 4 hooks, 21 slash commands and 2 MCP servers; the claude.ai login adds 10 connectors and 15 account skills" width="100%">
+  <img src="assets/overview.svg" alt="install.mjs installs settings, 9 plugins, 21 skills, 3 tools and an MCP server; those bring 5 subagents, 5 hooks, 21 slash commands and 3 MCP servers; the claude.ai login adds 10 connectors and 15 account skills" width="100%">
 </p>
 
-[`setup.json`](setup.json) is the single source of truth. [`install.mjs`](install.mjs) reads it and installs five kinds of things, in this order:
+[`setup.json`](setup.json) is the single source of truth. [`install.mjs`](install.mjs) reads it and installs six kinds of things, in this order:
 
 1. **Settings** — preference keys from [`config/settings.json`](config/settings.json), merged into `~/.claude/settings.json` after a backup.
 2. **Guard** — the SkillSpector CLI (`uv tool install`), the `skill-inspector` skill and the `skillspector-gate` hook. It comes before plugins and skills so that each of them is scanned before it lands ([Guard](#guard-every-skill-is-checked-first)).
 3. **Plugins** — `claude plugin marketplace add <repo>`, a SkillSpector scan of the plugin, then `claude plugin install <plugin>@<marketplace>`. My own mods come from [`mods/`](mods): they are copied to `~/.claude/local-mods` first and the marketplace is added from there, so they keep working if this clone moves. A copy there is only replaced by a newer version from the repo.
 4. **Skills** — a SkillSpector scan of the skill folders, then `npx skills add <repo> -g -a claude-code -s <names>` with the [skills CLI](https://github.com/vercel-labs/skills), so they land in `~/.claude/skills`.
-5. **Tools** — projects with their own installer, because they bring more than a skill: `npx impeccable install --providers=claude --scope=global` (skill, subagents, hooks; run with `IMPECCABLE_NO_TELEMETRY=1`) and the App Store guard's `install.sh` (skill, command, hook). The installer checks afterwards that each one really landed in `~/.claude`, and runs the App Store hook as `PYTHONSAFEPATH=1 bash …` ([why](#hooks)). Their installers are not scanned: read them.
+5. **Tools** — projects with their own installer, because they bring more than a skill: `npx impeccable install --providers=claude --scope=global` (skill, subagents, hooks; run with `IMPECCABLE_NO_TELEMETRY=1`) and the App Store guard's `install.sh` (skill, command, hook). The installer checks afterwards that each one really landed in `~/.claude`, and runs the App Store hook as `PYTHONSAFEPATH=1 bash …` ([why](#hooks)). Their installers are not scanned: read them. npm tools like `playwright-cli` are installed globally at the version pinned in `setup.json`, never `@latest`.
+6. **MCP servers** — `claude mcp add --scope user <name> -- npx -y <package>@<version> <flags>`, pinned and with their telemetry flags (`chrome-devtools`). npx fetches the package when the server starts, so a version is read before it is pinned here; SkillSpector does not scan these.
 
 ## Guard: every skill is checked first
 
@@ -180,7 +191,7 @@ Updates go through the same check: `--force` refreshes each plugin's marketplace
 ## Hooks
 
 <p align="center">
-  <img src="assets/hooks.svg" alt="SessionStart: impeccable prepares the build session. PreToolUse on Bash or PowerShell: the App Store guard. PostToolUse on Edit or Write: impeccable checks UI files. Stop: impeccable deep pass." width="100%">
+  <img src="assets/hooks.svg" alt="SessionStart: impeccable prepares the build session, and superpowers puts its process skills first. PreToolUse on Bash or PowerShell: the App Store guard. PostToolUse on Edit or Write: impeccable checks UI files. Stop: impeccable deep pass." width="100%">
 </p>
 
 | Event | Matcher | From | What it does |
@@ -189,6 +200,7 @@ Updates go through the same check: `--force` refreshes each plugin's marketplace
 | `PreToolUse` | `Bash\|PowerShell` | app-store-compliance | Stops an App Store Connect / Play Console upload while a critical rejection risk stands. |
 | `PostToolUse` | `Edit\|Write` | impeccable | Checks UI files for design slop right after each edit. |
 | `Stop` | — | impeccable | Design deep pass with the full rule set before the turn ends. |
+| `SessionStart` | `startup\|clear\|compact` | superpowers | Puts the superpowers skills first: before any answer, check which process skill applies and use it. |
 | `PreToolUse` | `Bash\|PowerShell` | skillspector-gate · *guard* | Scans a skill or plugin with SkillSpector before a command installs it, and asks unless the scan is clean. |
 
 The tool hooks are written by the tools' own installers, with absolute paths for the machine they run on, so they are not copied from here. The one exception is my own [`hooks/skillspector-gate.mjs`](hooks/skillspector-gate.mjs), which the installer copies to `~/.claude/hooks/` and registers.
@@ -202,7 +214,8 @@ The App Store guard reads each command with `python3 -c`, and Python puts the cu
   "env": {                             // usage telemetry off, for everything Claude starts
     "IMPECCABLE_NO_TELEMETRY": "1",
     "HYPERFRAMES_NO_TELEMETRY": "1",
-    "CAD_TELEMETRY": "0"
+    "CAD_TELEMETRY": "0",
+    "SUPERPOWERS_DISABLE_TELEMETRY": "1"
   },
   "model": "opus",
   "effortLevel": "xhigh",              // and per model: Opus/Fable xhigh, Sonnet medium
@@ -216,13 +229,14 @@ The `env` keys only reach processes Claude Code starts. text-to-cad's viewer and
 
 ## Optional: MCP servers
 
-The plugins bring their own MCP servers (`cad` from text-to-cad, `hackerone` from claude-bughunter). One more I use is set up by hand because it needs a local checkout: the **rigby2d** 2D animation editor. See [docs/MCP.md](docs/MCP.md).
+The plugins bring their own MCP servers (`cad` from text-to-cad, `hackerone` from claude-bughunter), and the installer registers `chrome-devtools` (see [How it fits together](#how-it-fits-together)). One more I use is set up by hand because it needs a local checkout: the **rigby2d** 2D animation editor. See [docs/MCP.md](docs/MCP.md).
 
 ## Keeping it current
 
 ```bash
 node install.mjs --check        # what is installed, what is missing
 node install.mjs --force        # update plugins and skills (each scanned first), update SkillSpector
+                                # npm tools and MCP servers move only when their pin in setup.json does
 node scripts/snapshot.mjs       # what this machine has that setup.json does not (and the reverse)
 skillspector scan ~/.claude/skills/<name> --no-llm   # re-check an installed skill
 ```
@@ -263,4 +277,4 @@ claude-setup/
 
 ## Credits
 
-Every skill and plugin here is the work of its authors, linked above, and keeps its own license (MIT, Apache-2.0, CC-BY-4.0 and OpenRoots ORA, see the [catalog](docs/CATALOG.md#licenses)). This repo holds only install metadata, scripts, docs and my own mods, under the [MIT license](LICENSE). The installers run code from those repos on your machine: read what you install.
+Every skill and plugin here is the work of its authors, linked above, and keeps its own license (MIT, Apache-2.0, BSD-3-Clause, CC-BY-4.0 and OpenRoots ORA, see the [catalog](docs/CATALOG.md#licenses)). This repo holds only install metadata, scripts, docs and my own mods, under the [MIT license](LICENSE). The installers run code from those repos on your machine: read what you install.

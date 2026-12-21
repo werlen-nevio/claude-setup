@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="376" viewBox="0 0 1280 376" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="512" viewBox="0 0 1280 512" role="img" aria-labelledby="title desc">
   <title id="title">Where the hooks fire in a session</title>
-  <desc id="desc">SessionStart: impeccable prepares the build session. PreToolUse on Bash or PowerShell: the app-store-compliance guard blocks a store upload while a critical rejection risk stands. PostToolUse on Edit or Write: impeccable checks UI files right after each edit. Stop: impeccable runs a design deep pass.</desc>
+  <desc id="desc">SessionStart: impeccable prepares the build session, and superpowers puts its process skills first. PreToolUse on Bash or PowerShell: the app-store-compliance guard blocks a store upload while a critical rejection risk stands. PostToolUse on Edit or Write: impeccable checks UI files right after each edit. Stop: impeccable runs a design deep pass.</desc>
   <defs>
     <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
       <circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity="0.05"/>
@@ -11,7 +11,7 @@
       <stop offset="0.94" stop-color="#3A3A44"/>
       <stop offset="1" stop-color="#3A3A44" stop-opacity="0"/>
     </linearGradient>
-    <clipPath id="frame"><rect width="1280" height="376" rx="22"/></clipPath>
+    <clipPath id="frame"><rect width="1280" height="512" rx="22"/></clipPath>
     <style>
       .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
       .mono { font-family: 'Cascadia Code', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
@@ -24,10 +24,10 @@
   </defs>
 
   <g clip-path="url(#frame)">
-    <rect width="1280" height="376" fill="#0C0C0E"/>
-    <rect width="1280" height="376" fill="url(#dots)"/>
+    <rect width="1280" height="512" fill="#0C0C0E"/>
+    <rect width="1280" height="512" fill="url(#dots)"/>
   </g>
-  <rect x="0.5" y="0.5" width="1279" height="375" rx="21.5" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
+  <rect x="0.5" y="0.5" width="1279" height="511" rx="21.5" fill="none" stroke="#ffffff" stroke-opacity="0.08"/>
 
   <text x="48" y="64" class="mono" font-size="13" fill="#E8875B" letter-spacing="2">HOOKS</text>
   <text x="46" y="106" class="sans" font-size="34" font-weight="700" fill="#F4F1EC" letter-spacing="-0.6">Where the hooks fire in a session</text>
@@ -85,5 +85,13 @@
     <text x="20" y="52" class="mono match">end of every turn</text>
     <text x="20" y="86" class="sans txt">Design deep pass with the</text>
     <text x="20" y="108" class="sans txt">full rule set before handing back.</text>
+  </g>
+  <!-- SessionStart, second hook -->
+  <g transform="translate(40 360)">
+    <rect class="card" width="260" height="128" rx="14"/>
+    <text x="20" y="32" class="mono tag" fill="#A85FF1">superpowers</text>
+    <text x="20" y="52" class="mono match">startup | clear | compact</text>
+    <text x="20" y="86" class="sans txt">Puts the process skills first:</text>
+    <text x="20" y="108" class="sans txt">plan, test, debug, verify.</text>
   </g>
 </svg>

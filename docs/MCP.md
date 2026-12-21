@@ -4,6 +4,7 @@
 
 | Server | Comes with | Notes |
 |---|---|---|
+| `chrome-devtools` | `install.mjs` (mcp section) | Registered for your user, pinned to `chrome-devtools-mcp@1.17.0` with usage statistics, CrUX lookups and update checks off and a temporary Chrome profile. See the [catalog](CATALOG.md#chrome-devtools). |
 | `cad` | text-to-cad plugin | Runs locally through `uvx` (installs `cad-mcp` on first start). Needs [uv](https://docs.astral.sh/uv/). |
 | `hackerone` | claude-bughunter plugin | Optional. Only reads your private HackerOne programs once you set an API username and token: `claude plugin configure claude-bughunter@elementalsouls`. Runs with `python3`. |
 

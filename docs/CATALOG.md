@@ -2,7 +2,7 @@
 
 Everything in [`setup.json`](../setup.json), grouped by what it is for, with the description each author ships. Generated from the installed skills; descriptions are shortened to their first sentences.
 
-[Guard](#guard) · [Plugins](#plugins) · [Skills](#skills) · [Tools](#tools) · [Subagents](#subagents) · [claude.ai account](#claudeai-account) · [Licenses](#licenses)
+[Guard](#guard) · [Plugins](#plugins) · [Skills](#skills) · [Tools](#tools) · [MCP servers](#mcp-servers) · [Subagents](#subagents) · [claude.ai account](#claudeai-account) · [Licenses](#licenses)
 
 ## Guard
 
@@ -106,6 +106,34 @@ Source: [mods/hud](../mods/hud) in this repo · category: Claude's interface · 
 
 Commands: `/hud` (hide or show the row)
 
+### superpowers
+
+A development process for the agent: brainstorm and agree on a design, write a plan, test first, debug systematically, verify before calling it done, finish the branch. 15 skills and a SessionStart hook that puts them first in every session.
+
+Source: [obra/superpowers](https://github.com/obra/superpowers) · category: Process & browser · install: `claude plugin install superpowers@claude-plugins-official` (the version Anthropic's marketplace pins; reviewed at v7.0.2)
+
+- **Hooks:** SessionStart (`startup|clear|compact`): injects the using-superpowers skill, so a matching process skill is used before any answer. User instructions (CLAUDE.md, direct requests) still win.
+- **Writes:** design docs and plans under `docs/superpowers/` in the project, `.superpowers/` for the brainstorm preview, `.worktrees/` only after asking.
+- **Telemetry:** the optional brainstorm preview page loads a logo from primeradiant.com with the plugin version; `SUPERPOWERS_DISABLE_TELEMETRY=1` in `config/settings.json` turns it off.
+
+| Skill | What it does |
+|---|---|
+| `brainstorming` | You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it (a talk, a business, a renovation). |
+| `diagnosing-superpowers` | Use when a superpowers session went wrong and your human partner wants to know why — repeated work, ignored plans, stumbles, poor results, a skill that didn't fire, "it took too long", "why is it so expensive", "what is it doing" — or wants to build a bug report for the superpowers maintainers, for the current session or a past one identified by id or path, on any harness. |
+| `dispatching-parallel-agents` | Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies |
+| `executing-plans` | Use when executing an implementation plan in the current session as the implementer yourself — your human partner chose inline execution, or no subagent tool is available |
+| `finishing-a-development-branch` | Use when implementation is complete, all tests pass, and you need to decide how to integrate the work |
+| `receiving-code-review` | Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind implementation |
+| `requesting-code-review` | Use when completing tasks, implementing major features, or before merging to verify work meets requirements |
+| `subagent-driven-development` | Use when executing implementation plans with independent tasks in the current session |
+| `systematic-debugging` | Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes |
+| `test-driven-development` | Use when implementing any feature or bugfix, before writing implementation code |
+| `using-git-worktrees` | Use when starting feature work that needs isolation from current workspace or before executing implementation plans - ensures an isolated workspace exists via native tools or git worktree fallback |
+| `using-superpowers` | Use when starting any conversation - establishes how to find and use skills, requiring skill invocation before ANY response including clarifying questions |
+| `verification-before-completion` | Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always |
+| `writing-plans` | Use when you have a spec or requirements for a multi-step task, before touching code |
+| `writing-skills` | Use when creating new skills, editing existing skills, or verifying skills work before deployment |
+
 ## Skills
 
 Installed with the [skills CLI](https://github.com/vercel-labs/skills): `npx skills add <repo> -g -a claude-code -s <names>`.
@@ -173,6 +201,28 @@ Pre-submission audit against the App Store Review Guidelines and Google Play pol
 
 Source: [mjmirza/app-store-compliance](https://github.com/mjmirza/app-store-compliance) · install: `git clone https://github.com/mjmirza/app-store-compliance ~/repositories/app-store-compliance && bash ~/repositories/app-store-compliance/scripts/install.sh`, then put `PYTHONSAFEPATH=1 ` in front of the hook command it adds (`install.mjs` does that itself)
 
+### playwright-cli
+
+Microsoft's Playwright CLI for coding agents: open a page, click through a flow, fill forms, take screenshots and snapshots, record end-to-end tests. Uses the installed Chrome headless with a fresh in-memory profile; snapshots and screenshots go to `.playwright-cli/` in the project.
+
+- **Skills:** `playwright-cli`, in `~/.claude/skills`. Its `allowed-tools` line (`playwright-cli`, `npx playwright` without asking, including the RCE-equivalent `run-code`) is removed, so those commands ask first; `--check` flags it if it comes back.
+- **Network:** no telemetry; a once-a-day `npm view` version check, off with `NO_UPDATE_NOTIFIER=1`.
+
+Source: [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli) · install: `npm install -g @playwright/cli@0.1.27 && playwright-cli install --skills --global`, then remove the `allowed-tools` line from `~/.claude/skills/playwright-cli/SKILL.md` (`install.mjs` does that itself)
+
+## MCP servers
+
+Registered for the user by `install.mjs`, each a pinned npm package started with npx. Servers that come with a plugin and the ones set up by hand are in [MCP.md](MCP.md).
+
+### chrome-devtools
+
+Chrome DevTools for the agent: console messages, network requests, performance traces with insights, Lighthouse audits, memory snapshots, screenshots, and page control (click, fill, run a script in the page).
+
+- **Version:** `chrome-devtools-mcp@1.17.0`. Not the marketplace plugin: it pins 1.11.0, whose `upload_file` could read any local file into a page (fixed in 1.12.0), and passes no flags.
+- **Flags:** `--no-usage-statistics` and `CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS=1` (usage statistics to Google are on by default), `--no-performance-crux` (page URLs of a trace would go to the CrUX API), `CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS=1`, `--isolated` (a temporary Chrome profile, deleted afterwards, never your own).
+
+Source: [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) · install: `claude mcp add --scope user chrome-devtools -e CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS=1 -e CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS=1 -- npx -y chrome-devtools-mcp@1.17.0 --no-usage-statistics --no-performance-crux --isolated` (on Windows `cmd /c npx …`)
+
 ## Subagents
 
 | Agent | What it does | From |
@@ -212,6 +262,9 @@ Each project keeps its own license. This repo only links to them, except my own 
 | [earthtojake/text-to-cad](https://github.com/earthtojake/text-to-cad) | MIT |
 | [elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) | MIT |
 | [ersinkoc/claude-mods](https://github.com/ersinkoc/claude-mods) (KOZMOS) | MIT |
+| [obra/superpowers](https://github.com/obra/superpowers) | MIT |
+| [microsoft/playwright-cli](https://github.com/microsoft/playwright-cli) | Apache-2.0 |
+| [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) | BSD-3-Clause |
 | [mods/](../mods) in this repo (sternwarte, hud) | MIT, as this repo |
 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 |
 | [NVIDIA/SkillSpector](https://github.com/NVIDIA/SkillSpector) | Apache-2.0 |
