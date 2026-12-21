@@ -1,5 +1,5 @@
 {
-  "$comment": "Single source of truth for this setup. install.mjs installs everything listed here, the guard first; scripts/snapshot.mjs compares it with the machine you run it on.",
+  "$comment": "Single source of truth for this setup. install.mjs installs everything listed here, the guard first; scripts/snapshot.mjs compares it with the machine you run it on. A plugin whose marketplace starts with ./ is one of my own mods in this repo: install.mjs copies it to ~/.claude/<marketplaceName> and installs it from there.",
   "name": "claude-setup",
   "repo": "werlen-nevio/claude-setup",
   "settings": "config/settings.json",
@@ -70,6 +70,40 @@
       "category": "security",
       "url": "https://github.com/elementalsouls/Claude-BugHunter",
       "summary": "85 bug-bounty and red-team skills, 16 slash commands (/recon, /hunt, /validate, /report …) and an optional HackerOne MCP. For authorized testing only."
+    },
+    {
+      "id": "halo",
+      "marketplace": "ersinkoc/claude-mods",
+      "marketplaceName": "kozmos",
+      "category": "interface",
+      "url": "https://github.com/ersinkoc/claude-mods",
+      "summary": "KOZMOS mod: a one-row mood line above the prompt whose color and motion show what Claude is doing: idle, writing, thinking, running a tool, a failed tool, waiting for you. /halo toggles it."
+    },
+    {
+      "id": "questline",
+      "marketplace": "ersinkoc/claude-mods",
+      "marketplaceName": "kozmos",
+      "category": "interface",
+      "url": "https://github.com/ersinkoc/claude-mods",
+      "summary": "KOZMOS mod: task progress above the prompt. One segmented bar for the session's todos, the count, what is running now and for how long. /questline toggles it."
+    },
+    {
+      "id": "sternwarte",
+      "marketplace": "./mods",
+      "marketplaceName": "local-mods",
+      "category": "interface",
+      "own": true,
+      "url": "https://github.com/werlen-nevio/claude-setup/tree/main/mods/sternwarte",
+      "summary": "Black & Amethyst theme for the Claude desktop app, after Bearded Theme Black & Amethyst: flat like the VS Code theme, or an amethyst night sky behind it (/sternwarte szene). Git and pull-request states keep the app's own colors."
+    },
+    {
+      "id": "hud",
+      "marketplace": "./mods",
+      "marketplaceName": "local-mods",
+      "category": "interface",
+      "own": true,
+      "url": "https://github.com/werlen-nevio/claude-setup/tree/main/mods/hud",
+      "summary": "An instrument row above the prompt: model and effort, context fill, 5-hour and weekly limits with their reset, session cost and git branch. Flat bars turn amber at 60 % and red at 85 %. /hud hides it."
     }
   ],
 

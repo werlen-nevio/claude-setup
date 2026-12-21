@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="My Claude Code setup: 120 skills, 4 plugins, 5 agents, 5 hooks and 10 connectors, installable with one command" width="100%">
+  <img src="assets/banner.svg" alt="My Claude Code setup: 120 skills, 8 plugins, 5 agents, 5 hooks and 10 connectors, installable with one command" width="100%">
 </p>
 
 <p align="center">
@@ -21,7 +21,7 @@
 
 This is the Claude Code setup I work with every day: the skills, plugins, subagents, hooks and settings, written down in one manifest ([`setup.json`](setup.json)) with an installer that rebuilds it on any machine.
 
-Nothing third-party is copied into this repo. The installer pulls every plugin and skill **fresh from its original GitHub repo**, so you always get the current version and the authors keep the credit. Before it installs one, [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) scans it.
+Nothing third-party is copied into this repo. The installer pulls every plugin and skill **fresh from its original GitHub repo**, so you always get the current version and the authors keep the credit. Before it installs one, [NVIDIA SkillSpector](https://github.com/NVIDIA/SkillSpector) scans it. The only code that lives here is my own: two mods for Claude's interface in [`mods/`](mods).
 
 ## Install
 
@@ -68,13 +68,13 @@ The installer is idempotent: run it again and it only installs what is missing. 
 </details>
 
 <p align="center">
-  <img src="assets/terminal.svg" alt="Terminal: the one-line installer clones the repo, shows the plan, then installs 4 plugins, 21 skills and 2 tools. 28 installed, 0 failed." width="100%">
+  <img src="assets/terminal.svg" alt="Terminal: the one-line installer clones the repo, shows the plan, then installs 8 plugins, 21 skills and 2 tools. 32 installed, 0 failed." width="100%">
 </p>
 
 ## What's inside
 
 <p align="center">
-  <img src="assets/toolbox.svg" alt="Eight groups: Design and UI, Video and Motion, CAD and Hardware, Security research, Code understanding, App Store shipping, Focus, and the claude.ai account" width="100%">
+  <img src="assets/toolbox.svg" alt="Nine groups: Design and UI, Video and Motion, CAD and Hardware, Security research, Code understanding, App Store shipping, Focus, the claude.ai account, and Claude's interface with 4 mods" width="100%">
 </p>
 
 ### Design & UI
@@ -129,6 +129,17 @@ The installer is idempotent: run it again and it only installs what is missing. 
 |---|---|---|
 | **i-have-adhd** | `/i-have-adhd` shapes every answer: next action first, numbered steps, no tangents, visible wins. Stays on until "stop adhd mode". | [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) |
 
+### Claude's interface
+
+Mods change Claude Code's own interface: a theme, rows above the prompt, slash commands. Themes are drawn in the Claude desktop app (local sessions); the rows above the prompt also in VS Code and the terminal.
+
+| | What it does | From |
+|---|---|---|
+| **sternwarte** · *mod, my own* | Black & Amethyst theme for the desktop app, after Bearded Theme Black & Amethyst: flat like the VS Code theme, or an animated amethyst night sky behind it with `/sternwarte szene`. Git and pull-request states keep the app's own colors. | [mods/sternwarte](mods/sternwarte) |
+| **hud** · *mod, my own* | An instrument row above the prompt: model and effort, context fill, the 5-hour and weekly limits with their reset, session cost and git branch. Flat bars turn amber at 60 % and red at 85 %. `/hud` hides it. | [mods/hud](mods/hud) |
+| **halo** · *mod* | A mood line above the prompt whose color and motion show what Claude is doing: idle, writing, thinking, running a tool, a failed tool, waiting for you. | [ersinkoc/claude-mods](https://github.com/ersinkoc/claude-mods) |
+| **questline** · *mod* | Task progress above the prompt: one segmented bar for the session's todos, the count and what is running now. | [ersinkoc/claude-mods](https://github.com/ersinkoc/claude-mods) |
+
 ### claude.ai account
 
 These are not installed by the repo: they are tied to the claude.ai account and show up by themselves once you log in to Claude Code with it.
@@ -141,14 +152,14 @@ Every item with its full description is in the [catalog](docs/CATALOG.md).
 ## How it fits together
 
 <p align="center">
-  <img src="assets/overview.svg" alt="install.mjs installs settings, 4 plugins, 21 skills and 2 tools; those bring 5 subagents, 4 hooks, 17 slash commands and 2 MCP servers; the claude.ai login adds 10 connectors and 15 account skills" width="100%">
+  <img src="assets/overview.svg" alt="install.mjs installs settings, 8 plugins, 21 skills and 2 tools; those bring 5 subagents, 4 hooks, 21 slash commands and 2 MCP servers; the claude.ai login adds 10 connectors and 15 account skills" width="100%">
 </p>
 
 [`setup.json`](setup.json) is the single source of truth. [`install.mjs`](install.mjs) reads it and installs five kinds of things, in this order:
 
 1. **Settings** — preference keys from [`config/settings.json`](config/settings.json), merged into `~/.claude/settings.json` after a backup.
 2. **Guard** — the SkillSpector CLI (`uv tool install`), the `skill-inspector` skill and the `skillspector-gate` hook. It comes before plugins and skills so that each of them is scanned before it lands ([Guard](#guard-every-skill-is-checked-first)).
-3. **Plugins** — `claude plugin marketplace add <repo>`, a SkillSpector scan of the plugin, then `claude plugin install <plugin>@<marketplace>`.
+3. **Plugins** — `claude plugin marketplace add <repo>`, a SkillSpector scan of the plugin, then `claude plugin install <plugin>@<marketplace>`. My own mods come from [`mods/`](mods): they are copied to `~/.claude/local-mods` first and the marketplace is added from there, so they keep working if this clone moves. A copy there is only replaced by a newer version from the repo.
 4. **Skills** — a SkillSpector scan of the skill folders, then `npx skills add <repo> -g -a claude-code -s <names>` with the [skills CLI](https://github.com/vercel-labs/skills), so they land in `~/.claude/skills`.
 5. **Tools** — projects with their own installer, because they bring more than a skill: `npx impeccable install --providers=claude --scope=global` (skill, subagents, hooks; run with `IMPECCABLE_NO_TELEMETRY=1`) and the App Store guard's `install.sh` (skill, command, hook). The installer checks afterwards that each one really landed in `~/.claude`, and runs the App Store hook as `PYTHONSAFEPATH=1 bash …` ([why](#hooks)). Their installers are not scanned: read them.
 
@@ -218,6 +229,8 @@ skillspector scan ~/.claude/skills/<name> --no-llm   # re-check an installed ski
 
 When I add a skill or plugin, the gate scans it first; `snapshot.mjs` then tells me which repo it came from, and I add it to `setup.json` and commit.
 
+My own mods I build in `~/.claude/local-mods`. When one is done I raise its version, copy its folder and `.claude-plugin/marketplace.json` into `mods/` and commit; `install.mjs --force` then brings the newer version to my other machines.
+
 <details>
 <summary><b>Retired upstream</b> — skills I still had locally that moved or merged</summary>
 
@@ -243,10 +256,11 @@ claude-setup/
 ├── config/settings.json  # preference keys merged into ~/.claude/settings.json
 ├── scripts/snapshot.mjs  # compare this machine with setup.json
 ├── hooks/                # skillspector-gate.mjs, my own PreToolUse hook
+├── mods/                 # my own mods (sternwarte theme, hud), a local plugin marketplace
 ├── docs/                 # full catalog, MCP setup
 └── assets/               # the images in this README
 ```
 
 ## Credits
 
-Every skill and plugin here is the work of its authors, linked above, and keeps its own license (MIT, Apache-2.0, CC-BY-4.0 and OpenRoots ORA, see the [catalog](docs/CATALOG.md#licenses)). This repo holds only install metadata, scripts and docs, under the [MIT license](LICENSE). The installers run code from those repos on your machine: read what you install.
+Every skill and plugin here is the work of its authors, linked above, and keeps its own license (MIT, Apache-2.0, CC-BY-4.0 and OpenRoots ORA, see the [catalog](docs/CATALOG.md#licenses)). This repo holds only install metadata, scripts, docs and my own mods, under the [MIT license](LICENSE). The installers run code from those repos on your machine: read what you install.

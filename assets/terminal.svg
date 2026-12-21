@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="837" viewBox="0 0 1280 837" role="img" aria-labelledby="title desc">
   <title id="title">A fresh install, condensed</title>
-  <desc id="desc">Running the one-line installer in PowerShell: it clones the repo, shows the plan, then installs 4 plugins, 21 skills and 2 tools. Done: 28 installed, 0 failed.</desc>
+  <desc id="desc">Running the one-line installer in PowerShell: it clones the repo, shows the plan, then installs 8 plugins, 21 skills and 2 tools. Done: 32 installed, 0 failed.</desc>
   <defs>
     <clipPath id="frame"><rect x="20" y="20" width="1240" height="797" rx="16"/></clipPath>
     <style>
@@ -36,7 +36,7 @@
     <text x="48.2" y="221" fill="#E8875B">settings</text>
     <text x="129.2" y="221" fill="#C9C6CF">model, effort, theme &amp; co. merged into settings.json (backup first)</text>
     <text x="48.2" y="242" fill="#E8875B">plugins</text>
-    <text x="129.2" y="242" fill="#C9C6CF">logictrail, unslop, text-to-cad, claude-bughunter</text>
+    <text x="129.2" y="242" fill="#C9C6CF">logictrail, unslop, text-to-cad, claude-bughunter, halo, questline, sternwarte, hud</text>
     <text x="48.2" y="263" fill="#E8875B">skills</text>
     <text x="129.2" y="263" fill="#C9C6CF">21 skills from 10 repos</text>
     <text x="48.2" y="284" fill="#E8875B">tools</text>
@@ -46,7 +46,7 @@
     <text x="202.1" y="326" fill="#F4F1EC">y</text>
     <rect x="32" y="356" width="3.5" height="15" rx="1" fill="#E8875B"/>
     <text x="40.1" y="368" fill="#F4F1EC" font-weight="700">Plugins</text>
-    <text x="104.9" y="368" fill="#6B6A73">4 from their GitHub marketplaces</text>
+    <text x="104.9" y="368" fill="#6B6A73">6 from their GitHub marketplaces, 2 of my own from this repo</text>
     <text x="64.4" y="389" fill="#6B6A73">$ claude plugin marketplace add werlen-nevio/LogicTrail</text>
     <text x="64.4" y="410" fill="#6B6A73">$ claude plugin install logictrail@logictrail --scope user</text>
     <text x="48.2" y="431" fill="#E8875B">+</text>
@@ -82,7 +82,7 @@
     <text x="64.4" y="704" fill="#C9C6CF">app-store-compliance</text>
     <text x="315.5" y="704" fill="#8BD17C">installed</text>
     <text x="48.2" y="746" fill="#F4F1EC" font-weight="700">Done.</text>
-    <text x="104.9" y="746" fill="#8BD17C">28 installed</text>
+    <text x="104.9" y="746" fill="#8BD17C">32 installed</text>
     <text x="210.2" y="746" fill="#6B6A73">·</text>
     <text x="226.4" y="746" fill="#6B6A73">0 already there</text>
     <text x="356.0" y="746" fill="#6B6A73">·</text>

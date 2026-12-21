@@ -74,6 +74,38 @@ Source: [elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Clau
 
 Commands: `/autopilot` `/chain` `/diff` `/hunt` `/intel` `/memory-gc` `/pickup` `/recon` `/remember` `/report` `/scope` `/surface` `/token-scan` `/triage` `/validate` `/web3-audit`
 
+### halo
+
+KOZMOS mod: a one-row mood line above the prompt whose color and motion show what Claude is doing: calm blue breathing when idle, a violet flow while it writes, a magenta shimmer while it thinks, the running tool's color racing across, a red flash when a tool fails, an amber blink when it waits for you.
+
+Source: [ersinkoc/claude-mods](https://github.com/ersinkoc/claude-mods) · category: Claude's interface · install: `claude plugin install halo@kozmos`
+
+Commands: `/halo` (show or hide the line)
+
+### questline
+
+KOZMOS mod: task progress above the prompt. One segmented bar for the session's todos and tasks (done green, running violet, waiting gray), the count, what is running now and for how long. Hides itself two minutes after everything is done.
+
+Source: [ersinkoc/claude-mods](https://github.com/ersinkoc/claude-mods) · category: Claude's interface · install: `claude plugin install questline@kozmos`
+
+Commands: `/questline` (show or hide the bar)
+
+### sternwarte — my own
+
+Black & Amethyst theme for the Claude desktop app, after [Bearded Theme Black & Amethyst](https://github.com/BeardedBear/bearded-theme): cool near-black surfaces, amethyst `#a85ff1` accent, code colors from that theme. By default flat, like the theme in VS Code; `/sternwarte szene` puts an animated amethyst night sky behind it (nebulae, stars, a ringed planet, a small observatory) with the replies on dark cards. Git and pull-request states (open, merged, draft, closed) keep the app's own colors. A quiet sound set plays once the speaker in the title bar is on. Dark only; terminal and VS Code draw no themes.
+
+Source: [mods/sternwarte](../mods/sternwarte) in this repo · category: Claude's interface · install: copied to `~/.claude/local-mods`, then `claude plugin install sternwarte@local-mods`
+
+Commands: `/sternwarte [flach|szene|aus]`
+
+### hud — my own
+
+An instrument row above the prompt, in black and amethyst: model and effort, context fill with tokens, the 5-hour and weekly limits with the time to their reset, the session's cost and the git branch with changed files and ahead/behind. Flat bars turn amber at 60 % and red at 85 %. It reads the session's own figures every 2 seconds and runs `git status` every 10 seconds and after file edits; nothing else, no network. Desktop app and VS Code draw one SVG row, the terminal a text row.
+
+Source: [mods/hud](../mods/hud) in this repo · category: Claude's interface · install: copied to `~/.claude/local-mods`, then `claude plugin install hud@local-mods`
+
+Commands: `/hud` (hide or show the row)
+
 ## Skills
 
 Installed with the [skills CLI](https://github.com/vercel-labs/skills): `npx skills add <repo> -g -a claude-code -s <names>`.
@@ -161,7 +193,7 @@ Tied to the claude.ai account, not to this repo: they appear once you log in to 
 
 ## Licenses
 
-Each project keeps its own license. This repo only links to them.
+Each project keeps its own license. This repo only links to them, except my own mods in `mods/`, which are part of it.
 
 | Project | License |
 |---|---|
@@ -179,6 +211,8 @@ Each project keeps its own license. This repo only links to them.
 | [heydamir/unslop](https://github.com/heydamir/unslop) | CC-BY-4.0 |
 | [earthtojake/text-to-cad](https://github.com/earthtojake/text-to-cad) | MIT |
 | [elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) | MIT |
+| [ersinkoc/claude-mods](https://github.com/ersinkoc/claude-mods) (KOZMOS) | MIT |
+| [mods/](../mods) in this repo (sternwarte, hud) | MIT, as this repo |
 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 |
 | [NVIDIA/SkillSpector](https://github.com/NVIDIA/SkillSpector) | Apache-2.0 |
 | [mjmirza/app-store-compliance](https://github.com/mjmirza/app-store-compliance) | OpenRoots ORA 2.3 |
